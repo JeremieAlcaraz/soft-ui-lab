@@ -8,3 +8,12 @@ export { ReaderModal, stepPage, type ReaderChapter, type ReaderModalProps, type 
 export { MarginNotes, type MarginNote, type MarginNotesProps } from './components/margin-notes';
 export { findRange, anchorFromSelection, type TextAnchor } from './lib/anchoring';
 export { cn } from './lib/cn';
+export { HeartScroll, type HeartScrollProps } from './components/heart-scroll';
+export { HeartBurst, type HeartBurstProps } from './components/heart-burst';
+export { LevelHeart, AvatarWithHeart, tierFor, DEFAULT_TIERS, type LevelTier, type LevelTone, type LevelHeartProps, type AvatarWithHeartProps } from './components/level-heart';
+export { NotificationInbox, NotificationModal, Toast, useToast, type Notice, type NoticeIcon, type NotificationInboxProps, type NotificationModalProps } from './components/notifications';
+export { PopDropdown, FilterChips, SortList, type PopTone, type FilterGroup, type PopDropdownProps, type FilterChipsProps, type SortListProps } from './components/filter-pills';
+export { CatAvatar, CatChat, cannedReply, type CatMood, type ChatMessage, type CatAvatarProps, type CatChatProps } from './components/cat-chat';
+export { AmbiencePlayer, type AmbiencePlayerProps } from './components/ambience-player';
+export { AmbienceEngine, type AmbienceMode } from './lib/ambience';
+export { Callout, Pill, StatGrid, BentoGrid, BentoItem, CircularProgress, Timeline, Quote, Rating, type AtomTone, type Stat, type TimelineEntry } from './components/doc-atoms';

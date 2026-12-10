@@ -37,6 +37,14 @@ A theme only redefines variables. To make your own, copy the `[data-theme="soft"
 | `PawEnvelope` | An envelope with a peeking cat paw that opens into a small inbox. |
 | `FloatingToc` | A dock of heading bars with reading progress that expands into a pinnable menu. |
 | `ReaderModal` | A calm reading modal with chapters, pages, paper tones, type size and serif / sans. |
+| `HeartBurst` | A like button whose heart pops into sparks and floating hearts. |
+| `HeartScroll` | Reading progress as a heart filling with a waving liquid. |
+| `LevelHeart`, `AvatarWithHeart` | A tiered level badge and an avatar with a slowly turning halo. |
+| `NotificationInbox`, `NotificationModal`, `Toast` | A wiggling inbox popover, a notification dialog and a toast. |
+| `PopDropdown`, `FilterChips`, `SortList` | Playful dropdown pills with hard tinted shadows. |
+| `CatAvatar`, `CatChat` | A peeking cat whose eyes follow the cursor, with a pluggable mini chat. |
+| `AmbiencePlayer` | Rain, birds or fireplace sounds generated with the Web Audio API. |
+| `Callout`, `Pill`, `StatGrid`, `BentoGrid`, `CircularProgress`, `Timeline`, `Quote`, `Rating` | Document atoms for calm long-form pages. |
 | `MarginNotes` | Select text, leave a note, find it again in the margin (text-quote anchoring). |
 
 ## Use

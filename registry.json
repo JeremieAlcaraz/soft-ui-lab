@@ -179,6 +179,170 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "heart-burst",
+      "type": "registry:component",
+      "title": "Heart burst",
+      "description": "A like button whose heart pops into sparks and floating hearts.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/heart-burst.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "heart-scroll",
+      "type": "registry:component",
+      "title": "Heart scroll",
+      "description": "Reading progress as a heart filling with a waving liquid.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/heart-scroll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "level-heart",
+      "type": "registry:component",
+      "title": "Level heart",
+      "description": "A tiered level badge and an avatar with a halo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/level-heart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "type": "registry:component",
+      "title": "Notifications",
+      "description": "A wiggling inbox popover, a notification dialog and a toast.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/notifications.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "filter-pills",
+      "type": "registry:component",
+      "title": "Pop filters",
+      "description": "Playful dropdown pills, filter chips and a sort list with hard tinted shadows.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/filter-pills.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cat-chat",
+      "type": "registry:component",
+      "title": "Cat chat",
+      "description": "A peeking cat whose eyes follow the cursor, with a pluggable mini chat.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/cat-chat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ambience-player",
+      "type": "registry:component",
+      "title": "Ambience player",
+      "description": "Rain, birds or fireplace sounds generated with the Web Audio API.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ambience-player.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/ambience.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "doc-atoms",
+      "type": "registry:component",
+      "title": "Document atoms",
+      "description": "Callout, Pill, StatGrid, BentoGrid, CircularProgress, Timeline, Quote and Rating.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/doc-atoms.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

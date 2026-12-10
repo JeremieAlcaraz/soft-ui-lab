@@ -61,3 +61,21 @@ describe('stepPage', () => {
     expect(stepPage(book, { chapter: 1, page: 0 }, 1)).toBeNull();
   });
 });
+
+import { tierFor } from '../packages/ui/src/components/level-heart';
+import { cannedReply } from '../packages/ui/src/components/cat-chat';
+
+describe('tierFor', () => {
+  it('picks the highest tier reached', () => {
+    expect(tierFor(1).name).toBe('Soft dawn');
+    expect(tierFor(24).name).toBe('Lavender dream');
+    expect(tierFor(99).name).toBe('Night garden');
+  });
+});
+
+describe('cannedReply', () => {
+  it('greets and stays deterministic', () => {
+    expect(cannedReply('hello there')).toMatch(/Hello/);
+    expect(cannedReply('abc')).toBe(cannedReply('abc'));
+  });
+});

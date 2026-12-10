@@ -16,6 +16,7 @@ import { ThemeSwitcher, useTheme } from './theme';
 import { Tokens } from './demos/tokens';
 import { chapters, commands, messages, notes } from './demos/data';
 import { Section } from './section';
+import { MoreSections } from './demos/more';
 
 // Optional gallery sections, included only when the file exists.
 const optional = Object.values(import.meta.glob<{ default: () => ReactNode }>('./demos/agents.tsx', { eager: true })).map((m) => m.default);
@@ -172,6 +173,8 @@ export function App() {
           <Section id="floating-toc" title="Floating table of contents" install="floating-toc" intro="Look at the right edge of this page: the dock lists these sections, shows your reading progress, and expands on hover into a pinnable menu.">
             <p className="text-center text-sm text-muted">The live instance is the one floating on the right of this page.</p>
           </Section>
+
+          <MoreSections />
 
           {optional.map((Agents, i) => <Agents key={i} />)}
         </div>
