@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "pnpm --filter site dev",
-    "build": "pnpm registry:build && pnpm --filter site build",
+    "build": "pnpm registry:build && pnpm --filter site build && node scripts/prerender.mjs",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm test && pnpm build",
