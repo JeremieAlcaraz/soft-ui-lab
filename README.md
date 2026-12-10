@@ -2,6 +2,8 @@
 
 Small, gentle React components that share one design language.
 
+**Live gallery: [ui.jeremiealcaraz.com](https://ui.jeremiealcaraz.com)**
+
 Every component reads the same `--ui-*` CSS variables and nothing else, so a whole interface changes look by switching one attribute:
 
 ```html
@@ -59,11 +61,11 @@ import { ReactionPill } from '@soft-ui-lab/ui';
 <ReactionPill onReact={(emoji) => console.log(emoji)} />
 ```
 
-Or copy a single component with the shadcn CLI, once the gallery is deployed:
+Or copy a single component with the shadcn CLI:
 
 ```sh
-npx shadcn add <site-url>/r/soft-ui-tokens.json
-npx shadcn add <site-url>/r/reaction-pill.json
+npx shadcn add https://ui.jeremiealcaraz.com/r/soft-ui-tokens.json
+npx shadcn add https://ui.jeremiealcaraz.com/r/reaction-pill.json
 ```
 
 ## License

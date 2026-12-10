@@ -10,7 +10,7 @@ export function Section({ id, title, children, intro, origin, install }: { id: s
           {origin && <p className="mt-1 text-xs text-muted">{origin}</p>}
         </div>
         {install && (
-          <code className="rounded-ui bg-surface px-2.5 py-1 font-mono text-[11px] text-muted shadow-ui">npx shadcn add …/r/{install}.json</code>
+          <code className="rounded-ui bg-surface px-2.5 py-1 font-mono text-[11px] text-muted shadow-ui">npx shadcn add https://ui.jeremiealcaraz.com/r/{install}.json</code>
         )}
       </div>
       <div className="rounded-ui-2xl bg-surface-2/60 p-6 ring-1 ring-line sm:p-10">{children}</div>
