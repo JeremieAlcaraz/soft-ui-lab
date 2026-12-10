@@ -122,20 +122,20 @@ export function NotificationInbox({ notices, onNoticesChange, onOpenNotice, onAc
                         </div>
                         <p className="text-xs leading-relaxed text-muted">{n.message}</p>
                         <span className="text-[10px] text-faint">{n.time}</span>
-                        <AnimatePresence>
-                          {expanded === n.id && n.more && (
-                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                              <p className="mt-2 text-xs text-body">{n.more}</p>
-                              {n.actionLabel && (
-                                <button type="button" onClick={(e) => { e.stopPropagation(); onAction?.(n); setExpanded(null); }} className="mt-2 cursor-pointer rounded-ui-pill bg-accent px-3 py-1 text-xs font-medium text-on-accent transition hover:opacity-90">
-                                  {n.actionLabel}
-                                </button>
-                              )}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
                       </div>
                     </div>
+                    <AnimatePresence>
+                      {expanded === n.id && n.more && (
+                        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pr-3 pb-2.5 pl-[3.25rem]">
+                          <p className="text-xs text-body">{n.more}</p>
+                          {n.actionLabel && (
+                            <button type="button" onClick={(e) => { e.stopPropagation(); onAction?.(n); setExpanded(null); }} className="mt-2 cursor-pointer rounded-ui-pill bg-accent px-3 py-1 text-xs font-medium text-on-accent transition hover:opacity-90">
+                              {n.actionLabel}
+                            </button>
+                          )}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                     <button type="button" aria-label={`Dismiss ${n.title}`} onClick={() => update((x) => (x.id === n.id ? null : x))} className="absolute top-2 right-2 cursor-pointer rounded-ui-pill p-1 text-faint opacity-0 transition group-hover/item:opacity-100 hover:bg-hover hover:text-ink focus:opacity-100">
                       <X className="size-3.5" />
                     </button>
