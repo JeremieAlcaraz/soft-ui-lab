@@ -343,6 +343,86 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "motion-kit",
+      "type": "registry:component",
+      "title": "Motion kit",
+      "description": "MagneticButton, TiltCard, ConfettiButton, SpotlightReveal, TypewriterText and WaveDivider.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/motion-kit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "feedback-kit",
+      "type": "registry:component",
+      "title": "Feedback kit",
+      "description": "Skeleton, SkeletonCard, TypingIndicator, HoldButton, Hourglass, SentimentPoll, MoodSlider and ReadingProgressBar.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/feedback-kit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "content-kit",
+      "type": "registry:component",
+      "title": "Content kit",
+      "description": "BeforeAfterSlider, VerticalStepper, SoftBadge, TooltipTerm, SoftAccordion, GlassDialog and PodcastMiniPlayer.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/content-kit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "wellbeing-kit",
+      "type": "registry:component",
+      "title": "Wellbeing kit",
+      "description": "BreathingCircle, PomodoroPetals, GratitudeSky, WorryShredder, KintsugiCard, TeaTimer and MoonPhaseCard.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/wellbeing-kit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

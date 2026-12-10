@@ -64,6 +64,10 @@ A theme only redefines variables. To make your own, copy the `[data-theme="soft"
 | `CatAvatar`, `CatChat` | A peeking cat whose eyes follow the cursor, with a pluggable mini chat. |
 | `AmbiencePlayer` | Rain, birds or fireplace sounds generated with the Web Audio API. |
 | `Callout`, `Pill`, `StatGrid`, `BentoGrid`, `CircularProgress`, `Timeline`, `Quote`, `Rating` | Document atoms for calm long-form pages. |
+| `MagneticButton`, `TiltCard`, `ConfettiButton`, `SpotlightReveal`, `TypewriterText`, `WaveDivider` | Motion kit: pointer-aware buttons and cards, confetti, a frosted reveal, typing text, drifting waves. |
+| `Skeleton`, `SkeletonCard`, `TypingIndicator`, `HoldButton`, `Hourglass`, `SentimentPoll`, `MoodSlider`, `ReadingProgressBar` | Feedback kit: loading, hold-to-confirm, progress, a one-tap poll and a colour-shifting mood slider. |
+| `BeforeAfterSlider`, `VerticalStepper`, `SoftBadge`, `TooltipTerm`, `SoftAccordion`, `GlassDialog`, `PodcastMiniPlayer` | Content kit for articles and product pages. |
+| `BreathingCircle`, `PomodoroPetals`, `GratitudeSky`, `WorryShredder`, `KintsugiCard`, `TeaTimer`, `MoonPhaseCard` | Wellbeing kit: small calm tools, including the real moon phase. |
 | `MarginNotes` | Select text, leave a note, find it again in the margin (text-quote anchoring). |
 
 ## Use

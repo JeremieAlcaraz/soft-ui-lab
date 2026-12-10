@@ -17,3 +17,7 @@ export { CatAvatar, CatChat, cannedReply, type CatMood, type ChatMessage, type C
 export { AmbiencePlayer, type AmbiencePlayerProps } from './components/ambience-player';
 export { AmbienceEngine, type AmbienceMode } from './lib/ambience';
 export { Callout, Pill, StatGrid, BentoGrid, BentoItem, CircularProgress, Timeline, Quote, Rating, type AtomTone, type Stat, type TimelineEntry } from './components/doc-atoms';
+export { MagneticButton, TiltCard, WaveDivider, TypewriterText, ConfettiButton, SpotlightReveal, type MagneticButtonProps, type TiltCardProps, type WaveDividerProps, type TypewriterTextProps, type ConfettiButtonProps, type SpotlightRevealProps } from './components/motion-kit';
+export { Skeleton, SkeletonCard, TypingIndicator, HoldButton, Hourglass, SentimentPoll, DEFAULT_POLL, MoodSlider, ReadingProgressBar, type HoldButtonProps, type HourglassProps, type PollOption, type MoodSliderProps, type ReadingProgressBarProps } from './components/feedback-kit';
+export { BeforeAfterSlider, VerticalStepper, SoftBadge, TooltipTerm, SoftAccordion, GlassDialog, PodcastMiniPlayer, formatTime, type BeforeAfterProps, type Step, type AccordionItem, type GlassDialogProps, type PodcastMiniPlayerProps } from './components/content-kit';
+export { BreathingCircle, breathAt, PomodoroPetals, WorryShredder, KintsugiCard, GratitudeSky, starPosition, TeaTimer, DEFAULT_TEAS, MoonPhaseCard, moonPhase, moonPath, type BreathPattern, type BreathPhase, type PomodoroPetalsProps, type GratitudeStar, type TeaKind, type MoonPhaseName } from './components/wellbeing-kit';
