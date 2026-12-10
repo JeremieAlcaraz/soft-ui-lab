@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, FlaskConical, Layers } from 'lucide-react';
 import { LocalGraph, cn } from '@soft-ui-lab/ui';
 import { PaletteDemo, SwitchDemo } from '../demos/core';
 import { HeartBurstDemo } from '../demos/more';
-import { BeforeAfterDemo, BreathingDemo, MagneticDemo, MoonDemo, TypewriterDemo, TypingDemo } from '../demos/kits';
+import { BeforeAfterDemo, BreathingDemo, GratitudeDemo, MagneticDemo, TypewriterDemo, TypingDemo } from '../demos/kits';
 import { graphLinks, graphNodes } from '../demos/community';
 import { Link } from './router';
 import { allCategories, allPages } from './extras';
@@ -52,7 +52,7 @@ export function Home() {
         <Tile title="Buttons" to={byslug('buttons')} className="lg:col-span-2"><MagneticDemo /></Tile>
         <Tile title="Before / after" to={byslug('before-after')} className="sm:col-span-2 lg:col-span-4"><BeforeAfterDemo /></Tile>
         <Tile title="Typing indicator" to={byslug('typing-indicator')} className="lg:col-span-2"><TypingDemo /></Tile>
-        <Tile title="Moon phase" to={byslug('moon-phase')} className="sm:col-span-2 lg:col-span-6"><MoonDemo /></Tile>
+        <Tile title="Gratitude sky" to={byslug('gratitude-sky')} className="sm:col-span-2 lg:col-span-6"><GratitudeDemo /></Tile>
       </section>
 
       <section aria-label="Sections" className="mt-16 grid gap-4 md:grid-cols-3">

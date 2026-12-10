@@ -8,7 +8,7 @@ import {
 } from '../demos/more';
 import {
   AccordionDemo, BeforeAfterDemo, BreathingDemo, ConfettiDemo, GlassDialogDemo, GratitudeDemo, HoldDemo, HourglassDemo, KintsugiDemo, MagneticDemo, MoodDemo,
-  MoonDemo, PodcastDemo, PollDemo, PomodoroDemo, ReadingBarDemo, ShredderDemo, SkeletonDemo, SoftBadgeDemo, SpotlightDemo, StepperDemo, TeaDemo, TiltDemo,
+  PodcastDemo, PollDemo, PomodoroDemo, ReadingBarDemo, ShredderDemo, SkeletonDemo, SoftBadgeDemo, SpotlightDemo, StepperDemo, TeaDemo, TiltDemo,
   TooltipDemo, TypewriterDemo, TypingDemo, WaveDemo,
 } from '../demos/kits';
 import { CalendarDemo, CommentsDemo, EventActionsDemo, EventCardsDemo, GraphDemo, HandDrawnDemo } from '../demos/community';
@@ -226,6 +226,4 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
   <p>There is a crack in everything.</p>
 </KintsugiCard>`, props: [['caption', '[string, string]', 'Before and after mending.']] }],
   'tea-timer': [{ name: 'TeaTimer', install: 'wellbeing-kit', demo: TeaDemo, code: `<TeaTimer teas={[{ id: 'green', label: 'Green', seconds: 120 }]} />`, props: [['teas', 'TeaKind[]', 'Defaults to green, black and herbal.']] }],
-  'moon-phase': [{ name: 'MoonPhaseCard', dual: true, install: 'wellbeing-kit', demo: MoonDemo, code: `<MoonPhaseCard date={new Date()} notes={{ 'Full moon': 'A good night for a walk.' }} />
-moonPhase(new Date()) // { age, illumination, name }`, props: [['date', 'Date', 'Defaults to now.'], ['notes', 'Partial<Record<MoonPhaseName, string>>', 'A line per phase.']] }],
 };

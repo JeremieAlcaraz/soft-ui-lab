@@ -54,7 +54,7 @@ Every component reads the same `--ui-*` CSS variables and nothing else, so a who
 
 ### Calm and expressive
 
-Components that use colour for fun (comment cards, filter pills, level hearts, event covers, the moon card…) come in two registers. **Calm** is the default and sticks to neutrals and the accent. **Expressive** keeps the tinted, playful look. Pick one per component with `register="calm" | "expressive"`, or for a whole tree:
+Components that use colour for fun (comment cards, filter pills, level hearts, event covers, the gratitude sky…) come in two registers. **Calm** is the default and sticks to neutrals and the accent. **Expressive** keeps the tinted, playful look. Pick one per component with `register="calm" | "expressive"`, or for a whole tree:
 
 ```tsx
 <RegisterProvider value="expressive">…</RegisterProvider>
@@ -84,7 +84,7 @@ A theme only redefines variables. To make your own, copy the `[data-theme="soft"
 | `MagneticButton`, `TiltCard`, `ConfettiButton`, `SpotlightReveal`, `TypewriterText`, `WaveDivider` | Motion kit: pointer-aware buttons and cards, confetti, a frosted reveal, typing text, drifting waves. |
 | `Skeleton`, `SkeletonCard`, `TypingIndicator`, `HoldButton`, `Hourglass`, `SentimentPoll`, `MoodSlider`, `ReadingProgressBar` | Feedback kit: loading, hold-to-confirm, progress, a one-tap poll and a colour-shifting mood slider. |
 | `BeforeAfterSlider`, `VerticalStepper`, `SoftBadge`, `TooltipTerm`, `SoftAccordion`, `GlassDialog`, `PodcastMiniPlayer` | Content kit for articles and product pages. |
-| `BreathingCircle`, `PomodoroPetals`, `GratitudeSky`, `WorryShredder`, `KintsugiCard`, `TeaTimer`, `MoonPhaseCard` | Wellbeing kit: small calm tools, including the real moon phase. |
+| `BreathingCircle`, `PomodoroPetals`, `GratitudeSky`, `WorryShredder`, `KintsugiCard`, `TeaTimer` | Wellbeing kit: small calm tools for breathing, focus and kindness. |
 | `CommentThread`, `ReplyBox` | Nested pastel comment cards with likes, inline replies and a pluggable reply drafter. |
 | `LocalGraph` | A draggable, zoomable graph around one project, with a small built-in force layout. |
 | `EventCard`, `CalendarView`, `AddToCalendar`, `ShareButton`, `HandDrawn*` | Events kit: cards, a month and list calendar, .ics export and hand-drawn marks. |

@@ -310,13 +310,6 @@
       "title": "Tea timer",
       "register": "expressive",
       "summary": "A steeping timer with steam while it runs."
-    },
-    {
-      "slug": "moon-phase",
-      "category": "lab",
-      "title": "Moon phase",
-      "register": "calm",
-      "summary": "Tonight’s moon, drawn from the real phase."
     }
   ]
 }

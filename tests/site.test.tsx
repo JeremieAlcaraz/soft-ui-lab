@@ -18,7 +18,7 @@ describe('site routes', () => {
   it('matches paths with or without a trailing slash', () => {
     expect(normalize('/components/buttons')).toBe('/components/buttons/');
     expect(matchPath('/components/buttons')?.slug).toBe('buttons');
-    expect(matchPath('/lab/moon-phase/?x=1')?.slug).toBe('moon-phase');
+    expect(matchPath('/lab/tea-timer/?x=1')?.slug).toBe('tea-timer');
     expect(matchPath('/nope/')).toBeNull();
   });
   it('links pages in reading order', () => {

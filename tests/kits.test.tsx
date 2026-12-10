@@ -2,20 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { BeforeAfterSlider, formatTime, GlassDialog, SoftAccordion, TooltipTerm, VerticalStepper } from '../packages/ui/src/components/content-kit';
 import { SentimentPoll } from '../packages/ui/src/components/feedback-kit';
-import { breathAt, GratitudeSky, moonPath, moonPhase, starPosition, TeaTimer } from '../packages/ui/src/components/wellbeing-kit';
-
-describe('moonPhase', () => {
-  it('names known full and new moons', () => {
-    expect(moonPhase(new Date(Date.UTC(2024, 3, 23, 23, 49))).name).toBe('Full moon');
-    expect(moonPhase(new Date(Date.UTC(2024, 3, 8, 18, 21))).name).toBe('New moon');
-    expect(moonPhase(new Date(Date.UTC(2024, 3, 23, 23, 49))).illumination).toBeGreaterThan(0.99);
-  });
-  it('draws a closed path inside the disc', () => {
-    const d = moonPath(0.3, 40);
-    expect(d.startsWith('M40 0')).toBe(true);
-    expect(d.endsWith('Z')).toBe(true);
-  });
-});
+import { breathAt, GratitudeSky, starPosition, TeaTimer } from '../packages/ui/src/components/wellbeing-kit';
 
 describe('breathAt', () => {
   const box = { inhale: 4, hold: 4, exhale: 4, rest: 4 };

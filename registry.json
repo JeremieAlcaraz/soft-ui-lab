@@ -428,7 +428,7 @@
       "name": "wellbeing-kit",
       "type": "registry:component",
       "title": "Wellbeing kit",
-      "description": "BreathingCircle, PomodoroPetals, GratitudeSky, WorryShredder, KintsugiCard, TeaTimer and MoonPhaseCard.",
+      "description": "BreathingCircle, PomodoroPetals, GratitudeSky, WorryShredder, KintsugiCard and TeaTimer.",
       "dependencies": [
         "motion",
         "lucide-react"

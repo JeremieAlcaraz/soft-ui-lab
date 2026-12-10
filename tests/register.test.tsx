@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
-import { CommentThread, Hourglass, MoonPhaseCard, PodcastMiniPlayer, RegisterProvider, accentStep, toneTrio, useRegister } from '../packages/ui/src';
+import { CommentThread, GratitudeSky, Hourglass, PodcastMiniPlayer, RegisterProvider, accentStep, toneTrio, useRegister } from '../packages/ui/src';
 
 function Probe({ prop }: { prop?: 'calm' | 'expressive' }) { return <span>{useRegister(prop)}</span>; }
 
@@ -18,7 +18,7 @@ describe('register', () => {
   it('drops semantic fills in calm variants and keeps them when expressive', () => {
     const html = (r: 'calm' | 'expressive') => render(
       <RegisterProvider value={r}>
-        <MoonPhaseCard date={new Date('2026-01-01')} />
+        <GratitudeSky stars={[{ id: 's', text: 'Tea' }]} onAdd={() => {}} />
         <Hourglass value={40} />
         <PodcastMiniPlayer title="Ep" />
         <CommentThread comments={[{ id: 'a', author: 'Ann', time: 'now', content: 'Hi', likes: 0, replies: [], tone: 'red' }]} onCommentsChange={() => {}} />

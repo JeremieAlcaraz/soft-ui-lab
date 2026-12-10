@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Leaf, MousePointer2, PartyPopper } from 'lucide-react';
 import {
   BeforeAfterSlider, BreathingCircle, ConfettiButton, GlassDialog, GratitudeSky, HoldButton, Hourglass, KintsugiCard, MagneticButton, MoodSlider,
-  MoonPhaseCard, PodcastMiniPlayer, PomodoroPetals, ReadingProgressBar, SentimentPoll, SkeletonCard, SoftAccordion, SoftBadge, SpotlightReveal,
+  PodcastMiniPlayer, PomodoroPetals, ReadingProgressBar, SentimentPoll, SkeletonCard, SoftAccordion, SoftBadge, SpotlightReveal,
   TeaTimer, TiltCard, TooltipTerm, TypewriterText, TypingIndicator, VerticalStepper, WaveDivider, WorryShredder, type GratitudeStar,
 } from '@soft-ui-lab/ui';
 
@@ -132,4 +132,3 @@ export const KintsugiDemo = () => (
   </KintsugiCard>
 );
 export const TeaDemo = () => <div className="flex flex-col items-center gap-2 pt-6"><TeaTimer speed={10} /><p className="text-xs text-muted">Running 10× faster for the demo.</p></div>;
-export const MoonDemo = () => <MoonPhaseCard className="w-full max-w-md" />;
