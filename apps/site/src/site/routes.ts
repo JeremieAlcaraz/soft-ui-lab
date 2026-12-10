@@ -8,7 +8,10 @@ export const SITE = data.site;
 export const categories = data.categories as Category[];
 export const pages = data.pages as PageMeta[];
 
-const sectionOf = (p: PageMeta) => categories.find((c) => c.id === p.category)?.section ?? 'components';
+const known: Category[] = [...categories];
+/** Lets optional modules add their categories, so their pages get the right URL. */
+export const addCategories = (list: Category[]) => { for (const c of list) if (!known.some((k) => k.id === c.id)) known.push(c); };
+const sectionOf = (p: PageMeta) => known.find((c) => c.id === p.category)?.section ?? 'components';
 
 /** The URL of a page, always with a trailing slash. */
 export const pagePath = (p: PageMeta) => (sectionOf(p) === 'foundations' ? `/foundations/${p.slug}/` : `/${sectionOf(p)}/${p.slug}/`);
