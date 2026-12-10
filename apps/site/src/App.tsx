@@ -6,6 +6,7 @@ import {
   GlassCard,
   MarginNotes,
   PawEnvelope,
+  ReaderModal,
   ReactionCounts,
   ReactionPill,
   SoftSwitch,
@@ -13,7 +14,7 @@ import {
 } from '@soft-ui-lab/ui';
 import { ThemeSwitcher, useTheme } from './theme';
 import { Tokens } from './demos/tokens';
-import { commands, messages, notes } from './demos/data';
+import { chapters, commands, messages, notes } from './demos/data';
 import { Section } from './section';
 
 // Optional gallery sections, included only when the file exists.
@@ -41,6 +42,25 @@ function ReactionDemo() {
         <ReactionPill onReact={bump} />
         <ReactionCounts items={counts} onToggle={bump} />
       </div>
+    </div>
+  );
+}
+
+function ReaderDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex justify-center">
+      <button type="button" onClick={() => setOpen(true)} className="flex cursor-pointer items-center gap-2 rounded-ui-xl bg-accent px-5 py-2.5 text-sm font-medium text-on-accent shadow-ui transition hover:shadow-ui-hover">
+        Open the reader
+      </button>
+      <ReaderModal
+        open={open}
+        onOpenChange={setOpen}
+        chapters={chapters}
+        title="The Quiet Hour"
+        byline="A short story"
+        end={<p className="rounded-ui-xl bg-accent-soft p-5 text-center text-sm text-accent-ink" style={{ fontFamily: 'var(--ui-font-sans)' }}>End of the sample. Pass any node here, such as a link to the full text.</p>}
+      />
     </div>
   );
 }
@@ -139,6 +159,10 @@ export function App() {
 
           <Section id="paw-envelope" title="Paw envelope" install="paw-envelope" intro="Hover the envelope and a paw waves. Click to squash it open into a little inbox. Its colours are mixed from the accent.">
             <div className="flex min-h-[500px] items-center justify-center"><PawEnvelope messages={messages} /></div>
+          </Section>
+
+          <Section id="reader" title="Reader" install="reader-modal" intro="A calm reading modal: chapters, pages, three paper tones mixed from the tokens, type size and serif or sans. Arrow keys turn the pages.">
+            <ReaderDemo />
           </Section>
 
           <Section id="margin-notes" title="Margin notes" install="margin-notes" intro="Select at least three words to leave a note. Highlights are re-anchored with a text quote, so they survive small edits.">

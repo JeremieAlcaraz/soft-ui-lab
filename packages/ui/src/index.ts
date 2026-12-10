@@ -4,6 +4,7 @@ export { GlassCard, type GlassCardProps } from './components/glass-card';
 export { CommandPalette, filterCommands, type CommandItem, type CommandPaletteProps, type CommandTone } from './components/command-palette';
 export { PawEnvelope, type EnvelopeMessage, type PawEnvelopeProps } from './components/paw-envelope';
 export { FloatingToc, scanHeadings, type FloatingTocProps, type TocItem, type TocExpandMode, type TocPosition } from './components/floating-toc';
+export { ReaderModal, stepPage, type ReaderChapter, type ReaderModalProps, type ReaderPaper, type ReaderSize } from './components/reader-modal';
 export { MarginNotes, type MarginNote, type MarginNotesProps } from './components/margin-notes';
 export { findRange, anchorFromSelection, type TextAnchor } from './lib/anchoring';
 export { cn } from './lib/cn';

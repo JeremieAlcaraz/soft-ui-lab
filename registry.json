@@ -137,6 +137,26 @@
       ]
     },
     {
+      "name": "reader-modal",
+      "type": "registry:component",
+      "title": "Reader modal",
+      "description": "A calm reading modal with chapters, pages, paper tones, type size and serif / sans.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/reader-modal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "margin-notes",
       "type": "registry:component",
       "title": "Margin notes",

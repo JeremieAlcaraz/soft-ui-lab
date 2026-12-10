@@ -28,3 +28,24 @@ export const notes: MarginNote[] = [
     createdAt: '2026-12-02T09:12:00.000Z',
   },
 ];
+
+/** Original sample text for the reader demo. */
+export const chapters = [
+  {
+    id: 'morning',
+    title: 'The quiet hour',
+    epigraph: 'Some mornings ask for nothing but attention.',
+    pages: [
+      'The kettle was the first to wake. It ticked as it warmed, a small patient clock, while the window turned from ink to grey and then, very slowly, to the colour of weak tea.\n\nNell sat with her hands around an empty cup and did not hurry it. There was a list on the table, written the night before in a confident hand, and she let it lie face down. The list could wait. The light could not.\n\nOutside, the street was still deciding whether to begin. A bicycle went by with a basket of bread. Somewhere a radio murmured the weather to nobody in particular.',
+      'When the water finally sang, she poured it over the leaves and watched them unfurl, the way you watch a cat stretch: with the sense that something private is happening and you have been allowed to see it.\n\n*Begin where you are. The rest will find you.*\n\nShe turned the list over. Three lines. Only three. Last night they had looked like a mountain; this morning they looked like a path.',
+    ],
+  },
+  {
+    id: 'garden',
+    title: 'Small green things',
+    pages: [
+      'The garden was mostly an argument between mint and everything else. Mint was winning. Nell knelt in the damp and pulled a handful loose, and the smell rose up around her like a held breath let go.\n\nShe had read that gardens teach patience, but that was not quite right. Gardens taught attention, and patience was what attention looked like from the outside.\n\nA snail crossed the flagstone with the unbothered dignity of someone who has never once been late, because they have never once promised to be anywhere.',
+      'By noon the bed was clear and the mint was in a pot by the door, sulking. She would forgive it by evening. She always did.\n\nShe went inside, washed the soil from her hands, and wrote a fourth line at the bottom of the list: *notice something green*. Then she crossed it out, because it was already done.',
+    ],
+  },
+];

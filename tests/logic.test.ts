@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { filterCommands, type CommandItem } from '../packages/ui/src/components/command-palette';
 import { findRange, anchorFromSelection } from '../packages/ui/src/lib/anchoring';
 import { scanHeadings } from '../packages/ui/src/components/floating-toc';
+import { stepPage } from '../packages/ui/src/components/reader-modal';
 
 const items: CommandItem[] = [
   { id: '1', title: 'Linen notebook', kind: 'shop' },
@@ -45,5 +46,18 @@ describe('scanHeadings', () => {
     expect(toc.map((t) => [t.text, t.depth])).toEqual([['Intro', 0], ['Detail', 1], ['Next', 0]]);
     expect(toc[2].id).toBe('keep');
     expect(document.getElementById(toc[0].id)?.textContent).toBe('Intro');
+  });
+});
+
+describe('stepPage', () => {
+  const book = [{ id: 'a', title: 'A', pages: ['1', '2'] }, { id: 'b', title: 'B', pages: ['3'] }];
+  it('moves through pages then chapters', () => {
+    expect(stepPage(book, { chapter: 0, page: 0 }, 1)).toEqual({ chapter: 0, page: 1 });
+    expect(stepPage(book, { chapter: 0, page: 1 }, 1)).toEqual({ chapter: 1, page: 0 });
+    expect(stepPage(book, { chapter: 1, page: 0 }, -1)).toEqual({ chapter: 0, page: 1 });
+  });
+  it('stops at both ends', () => {
+    expect(stepPage(book, { chapter: 0, page: 0 }, -1)).toBeNull();
+    expect(stepPage(book, { chapter: 1, page: 0 }, 1)).toBeNull();
   });
 });

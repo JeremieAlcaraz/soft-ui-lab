@@ -34,6 +34,7 @@ A theme only redefines variables. To make your own, copy the `[data-theme="soft"
 | `CommandPalette` | A keyboard-first search dialog with tinted kind badges. |
 | `PawEnvelope` | An envelope with a peeking cat paw that opens into a small inbox. |
 | `FloatingToc` | A dock of heading bars with reading progress that expands into a pinnable menu. |
+| `ReaderModal` | A calm reading modal with chapters, pages, paper tones, type size and serif / sans. |
 | `MarginNotes` | Select text, leave a note, find it again in the margin (text-quote anchoring). |
 
 ## Use
