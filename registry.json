@@ -1,0 +1,94 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "soft-ui-lab",
+  "homepage": "https://github.com/JeremieAlcaraz/soft-ui-lab",
+  "items": [
+    {
+      "name": "soft-ui-tokens",
+      "type": "registry:style",
+      "title": "Soft UI tokens",
+      "description": "The --ui-* CSS variables (light, dark, soft) and the Tailwind v4 theme bridge. Install this first.",
+      "files": [
+        { "path": "packages/tokens/src/tokens.css", "type": "registry:file", "target": "styles/soft-ui/tokens.css" },
+        { "path": "packages/tokens/src/theme.css", "type": "registry:file", "target": "styles/soft-ui/theme.css" }
+      ]
+    },
+    {
+      "name": "reaction-pill",
+      "type": "registry:component",
+      "title": "Reaction pill",
+      "description": "A trigger that blooms into a springy row of emoji reactions, plus compact counters.",
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        { "path": "packages/ui/src/components/reaction-pill.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "soft-switch",
+      "type": "registry:component",
+      "title": "Soft switch",
+      "description": "An accessible switch row with a springy thumb.",
+      "dependencies": ["motion"],
+      "files": [
+        { "path": "packages/ui/src/components/soft-switch.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "glass-card",
+      "type": "registry:component",
+      "title": "Glass card",
+      "description": "A frosted card with a soft coloured glow.",
+      "files": [
+        { "path": "packages/ui/src/components/glass-card.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "A keyboard-first search dialog with tinted kind badges.",
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        { "path": "packages/ui/src/components/command-palette.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "paw-envelope",
+      "type": "registry:component",
+      "title": "Paw envelope",
+      "description": "An envelope with a peeking cat paw that opens into a small inbox.",
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        { "path": "packages/ui/src/components/paw-envelope.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "floating-toc",
+      "type": "registry:component",
+      "title": "Floating table of contents",
+      "description": "A dock of heading bars with reading progress that expands into a searchable, pinnable menu.",
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        { "path": "packages/ui/src/components/floating-toc.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "margin-notes",
+      "type": "registry:component",
+      "title": "Margin notes",
+      "description": "Select text, leave a note, find it again in the margin. Text-quote anchoring.",
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        { "path": "packages/ui/src/components/margin-notes.tsx", "type": "registry:component" },
+        { "path": "packages/ui/src/lib/anchoring.ts", "type": "registry:lib" },
+        { "path": "packages/ui/src/lib/cn.ts", "type": "registry:lib" }
+      ]
+    }
+  ]
+}

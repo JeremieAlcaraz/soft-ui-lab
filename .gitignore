@@ -1,0 +1,7 @@
+node_modules
+dist
+.env*
+!*.env.tpl
+*.tsbuildinfo
+.DS_Store
+apps/site/public/r
