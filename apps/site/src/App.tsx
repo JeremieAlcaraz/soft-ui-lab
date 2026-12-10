@@ -18,6 +18,7 @@ import { chapters, commands, messages, notes } from './demos/data';
 import { Section } from './section';
 import { MoreSections } from './demos/more';
 import { KitSections } from './demos/kits';
+import { CommunitySections } from './demos/community';
 
 // Optional gallery sections, included only when the file exists.
 const optional = Object.values(import.meta.glob<{ default: () => ReactNode }>('./demos/agents.tsx', { eager: true })).map((m) => m.default);
@@ -177,6 +178,7 @@ export function App() {
 
           <MoreSections />
           <KitSections />
+          <CommunitySections />
 
           {optional.map((Agents, i) => <Agents key={i} />)}
         </div>

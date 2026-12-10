@@ -423,6 +423,66 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:component",
+      "title": "Comment thread",
+      "description": "Nested pastel comment cards with likes, inline replies, folding and a pluggable reply drafter.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/comment-thread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "local-graph",
+      "type": "registry:component",
+      "title": "Local graph",
+      "description": "A draggable, zoomable knowledge graph around one project with a small built-in force layout.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/local-graph.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "events-kit",
+      "type": "registry:component",
+      "title": "Events kit",
+      "description": "EventCard, CalendarView, AddToCalendar (Google or .ics), ShareButton and hand-drawn marks.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/events-kit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

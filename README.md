@@ -68,6 +68,9 @@ A theme only redefines variables. To make your own, copy the `[data-theme="soft"
 | `Skeleton`, `SkeletonCard`, `TypingIndicator`, `HoldButton`, `Hourglass`, `SentimentPoll`, `MoodSlider`, `ReadingProgressBar` | Feedback kit: loading, hold-to-confirm, progress, a one-tap poll and a colour-shifting mood slider. |
 | `BeforeAfterSlider`, `VerticalStepper`, `SoftBadge`, `TooltipTerm`, `SoftAccordion`, `GlassDialog`, `PodcastMiniPlayer` | Content kit for articles and product pages. |
 | `BreathingCircle`, `PomodoroPetals`, `GratitudeSky`, `WorryShredder`, `KintsugiCard`, `TeaTimer`, `MoonPhaseCard` | Wellbeing kit: small calm tools, including the real moon phase. |
+| `CommentThread`, `ReplyBox` | Nested pastel comment cards with likes, inline replies and a pluggable reply drafter. |
+| `LocalGraph` | A draggable, zoomable graph around one project, with a small built-in force layout. |
+| `EventCard`, `CalendarView`, `AddToCalendar`, `ShareButton`, `HandDrawn*` | Events kit: cards, a month and list calendar, .ics export and hand-drawn marks. |
 | `MarginNotes` | Select text, leave a note, find it again in the margin (text-quote anchoring). |
 
 ## Use
