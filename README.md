@@ -4,6 +4,25 @@ Small, gentle React components that share one design language.
 
 **Live gallery: [ui.jeremiealcaraz.com](https://ui.jeremiealcaraz.com)**
 
+![The gallery in the light, dark and soft themes](docs/media/themes.webp)
+
+<table>
+  <tr>
+    <td><img src="docs/media/heart-burst.gif" alt="HeartBurst: the heart pops into sparks and floating hearts" width="100%"></td>
+    <td><img src="docs/media/notifications.gif" alt="NotificationInbox: popover, inline action and toast" width="100%"></td>
+    <td><img src="docs/media/cat-chat.gif" alt="CatChat: the cat follows the cursor and answers" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/soft-reader.webp" alt="ReaderModal in the soft theme" width="100%"></td>
+    <td><img src="docs/media/dark-palette.webp" alt="CommandPalette in the dark theme" width="100%"></td>
+    <td><img src="docs/media/light-envelope.webp" alt="PawEnvelope opened into a little inbox" width="100%"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/media/soft-document-atoms.webp" alt="Document atoms in the soft theme" width="100%"></td>
+    <td><img src="docs/media/dark-level-heart.webp" alt="LevelHeart and AvatarWithHeart in the dark theme" width="100%"></td>
+  </tr>
+</table>
+
 Every component reads the same `--ui-*` CSS variables and nothing else, so a whole interface changes look by switching one attribute:
 
 ```html
