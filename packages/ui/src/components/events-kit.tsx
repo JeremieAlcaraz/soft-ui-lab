@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, Clock, Download, LayoutList, Link2, MapPin, PlayCircle, Share2 } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { useRegister, type Register } from '../lib/register';
 
 export type EventTone = 'neutral' | 'teal' | 'indigo' | 'blue' | 'violet' | 'orange' | 'green' | 'red';
 export interface EventItem {
@@ -89,12 +90,12 @@ export function googleCalendarUrl(e: EventItem): string {
 /* ------------------------------------------------------------------ */
 /* Event card                                                          */
 
-function Cover({ e }: { e: EventItem }) {
+function Cover({ e, calm }: { e: EventItem; calm: boolean }) {
   const t = e.tone ?? 'violet';
   if (e.cover) return <>{e.cover}</>;
   return (
-    <div aria-hidden className="size-full" style={{ background: `linear-gradient(135deg, var(--ui-${t}-bg), var(--ui-${t}-edge))` }}>
-      <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" className="size-full opacity-70" style={{ color: `var(--ui-${t}-ink)` }}>
+    <div aria-hidden className="size-full" style={{ background: calm ? 'linear-gradient(135deg, var(--ui-surface-2), var(--ui-accent-soft))' : `linear-gradient(135deg, var(--ui-${t}-bg), var(--ui-${t}-edge))` }}>
+      <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" className="size-full opacity-70" style={{ color: calm ? 'var(--ui-accent-ink)' : `var(--ui-${t}-ink)` }}>
         <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5">
           <circle cx="160" cy="28" r="14" /><path d="M0 92 Q50 62 100 86 T200 78" /><path d="M0 106 Q60 84 120 100 T200 96" />
         </g>
@@ -104,25 +105,27 @@ function Cover({ e }: { e: EventItem }) {
   );
 }
 
-export interface EventCardProps { event: EventItem; past?: boolean; onOpen?: (e: EventItem) => void; locale?: string; replayLabel?: string; className?: string }
+export interface EventCardProps { event: EventItem; past?: boolean; onOpen?: (e: EventItem) => void; locale?: string; replayLabel?: string; /** Calm: accent cover, no lift. Expressive: tinted by tone. */ register?: Register; className?: string }
 
 /** An event card with a cover, date, place and a springy hover. Past events show a replay line. */
-export function EventCard({ event: e, past, onOpen, locale, replayLabel = 'Watch the replay', className }: EventCardProps) {
+export function EventCard({ event: e, past, onOpen, locale, replayLabel = 'Watch the replay', register, className }: EventCardProps) {
   const reduce = useReducedMotion();
+  const calm = useRegister(register) === 'calm';
   const d = new Date(e.start);
   const t = e.tone ?? 'violet';
+  const ink = calm ? 'var(--ui-accent-ink)' : `var(--ui-${t}-ink)`;
   return (
-    <motion.article whileHover={reduce ? undefined : { y: -5, scale: 1.015 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }} className={cn('group relative flex h-full flex-col overflow-hidden rounded-ui-2xl border border-line bg-surface transition-shadow', past ? 'shadow-ui' : 'shadow-ui hover:shadow-ui-pop', className)}>
+    <motion.article whileHover={reduce ? undefined : calm ? { y: -2 } : { y: -5, scale: 1.015 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }} className={cn('group relative flex h-full flex-col overflow-hidden rounded-ui-2xl border border-line bg-surface transition-shadow', past ? 'shadow-ui' : 'shadow-ui hover:shadow-ui-pop', className)}>
       <div className={cn('relative overflow-hidden', past ? 'aspect-[16/9] opacity-80 grayscale-[30%]' : 'aspect-[4/3]')}>
-        <div className="size-full transition-transform duration-700 group-hover:scale-110"><Cover e={e} /></div>
-        {e.category && !past && <span className="absolute top-3 left-3 rounded-ui-pill border bg-surface px-3 py-1 text-[11px] font-bold" style={{ color: `var(--ui-${t}-ink)`, borderColor: `var(--ui-${t}-edge)` }}>{e.category}</span>}
+        <div className={cn('size-full transition-transform duration-700', !calm && 'group-hover:scale-110')}><Cover e={e} calm={calm} /></div>
+        {e.category && !past && <span className="absolute top-3 left-3 rounded-ui-pill border bg-surface px-3 py-1 text-[11px] font-bold" style={{ color: ink, borderColor: calm ? 'var(--ui-line-strong)' : `var(--ui-${t}-edge)` }}>{e.category}</span>}
         <span className="absolute right-3 bottom-3 flex flex-col items-center rounded-ui-xl bg-surface px-3 py-1.5 shadow-ui">
-          <span className="text-[10px] font-bold uppercase" style={{ color: `var(--ui-${t}-ink)` }}>{d.toLocaleDateString(locale, { month: 'short' })}</span>
+          <span className="text-[10px] font-bold uppercase" style={{ color: ink }}>{d.toLocaleDateString(locale, { month: 'short' })}</span>
           <span className="font-display text-xl leading-none text-strong">{d.getDate()}</span>
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase" style={{ color: `var(--ui-${t}-ink)` }}><Clock className="size-3.5" aria-hidden /> {fmtDay(d, locale)} · {fmtTime(d, locale)}</p>
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase" style={{ color: ink }}><Clock className="size-3.5" aria-hidden /> {fmtDay(d, locale)} · {fmtTime(d, locale)}</p>
         <h3 className="mb-2 line-clamp-2 font-display text-lg leading-tight text-strong">
           {onOpen ? <button type="button" onClick={() => onOpen(e)} className="cursor-pointer text-left after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:rounded-ui-2xl after:focus-visible:ring-2 after:focus-visible:ring-accent">{e.title}</button> : e.title}
         </h3>

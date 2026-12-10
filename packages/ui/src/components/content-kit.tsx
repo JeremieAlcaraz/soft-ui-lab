@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, ChevronDown, Headphones, Pause, Play, X } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { useRegister, type Register } from '../lib/register';
 
 type Tone = 'neutral' | 'teal' | 'indigo' | 'blue' | 'violet' | 'orange' | 'green' | 'red';
 const trio = (t: Tone) => ({ background: `var(--ui-${t}-bg)`, borderColor: `var(--ui-${t}-edge)`, color: `var(--ui-${t}-ink)` });
@@ -190,6 +191,8 @@ export interface PodcastMiniPlayerProps {
   /** Optional audio URL. Without it the player is a silent demo that only moves the progress. */
   src?: string;
   cover?: ReactNode;
+  /** Calm: a light card. Expressive: a dark, contrasted bar. */
+  register?: Register;
   className?: string;
 }
 
@@ -197,7 +200,8 @@ const BARS = [3, 6, 4, 8, 5, 9, 4, 7, 10, 6, 4, 7, 3, 5, 8, 6, 4, 7, 5, 3, 6, 8,
 export const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** A compact episode player with a seekable waveform. */
-export function PodcastMiniPlayer({ title, kicker = 'Episode', duration = 860, src, cover, className }: PodcastMiniPlayerProps) {
+export function PodcastMiniPlayer({ title, kicker = 'Episode', duration = 860, src, cover, register, className }: PodcastMiniPlayerProps) {
+  const calm = useRegister(register) === 'calm';
   const reduce = useReducedMotion();
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -216,7 +220,7 @@ export function PodcastMiniPlayer({ title, kicker = 'Episode', duration = 860, s
   const seek = (v: number) => { setT(v); if (audio.current) audio.current.currentTime = v; };
   const played = t / len;
   return (
-    <div className={cn('flex items-center gap-4 rounded-ui-2xl bg-strong p-3 pr-5 text-canvas shadow-ui-pop', className)}>
+    <div className={cn('flex items-center gap-4 rounded-ui-2xl p-3 pr-5', calm ? 'border border-line bg-surface text-ink shadow-ui' : 'bg-strong text-canvas shadow-ui-pop', className)}>
       {src && <audio ref={audio} src={src} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} onLoadedMetadata={(e) => setLen(e.currentTarget.duration)} onEnded={() => setPlaying(false)} />}
       <button type="button" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'} className="relative grid size-16 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-ui-xl bg-accent text-on-accent">
         {cover && <span aria-hidden className="absolute inset-0 opacity-70">{cover}</span>}

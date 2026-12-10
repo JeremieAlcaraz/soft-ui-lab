@@ -24,3 +24,4 @@ export { BreathingCircle, breathAt, PomodoroPetals, WorryShredder, KintsugiCard,
 export { CommentThread, ReplyBox, addReply, toggleLike, countComments, type ThreadComment, type CommentTone, type CommentThreadProps, type ReplyBoxProps } from './components/comment-thread';
 export { LocalGraph, layoutStep, neighbors, type GraphKind, type GraphNodeInput, type GraphLinkInput, type SimNode, type LocalGraphProps } from './components/local-graph';
 export { EventCard, CalendarView, AddToCalendar, ShareButton, HandDrawnArrow, HandDrawnUnderline, HandDrawnCircle, monthGrid, toICS, googleCalendarUrl, type EventItem, type EventTone, type EventCardProps, type CalendarViewProps } from './components/events-kit';
+export { RegisterProvider, useRegister, toneTrio, accentTrio, accentStep, type Register, type Trio } from './lib/register';

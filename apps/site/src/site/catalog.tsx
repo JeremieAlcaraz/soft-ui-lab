@@ -25,6 +25,8 @@ export interface Tab {
   register?: Register;
   /** Stage height hint: compact stages shrink to their content. */
   tall?: boolean;
+  /** Has a calm and an expressive variant, driven by the global switch. */
+  dual?: boolean;
 }
 
 function TocDemo() {
@@ -78,7 +80,7 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
 <ReactionCounts items={counts} onToggle={bump} />`, props: [['onReact', '(emoji: string) => void', 'Called with the picked emoji.'], ['reactions', 'string[]', 'Defaults to DEFAULT_REACTIONS.'], ['items', 'ReactionCount[]', 'Counters, with your own marked mine.']] },
     { name: 'HeartBurst', install: 'heart-burst', demo: HeartBurstDemo, code: `<HeartBurst count={41} liked={liked} onLikedChange={setLiked} />`, props: [['liked / defaultLiked', 'boolean', ''], ['onLikedChange', '(v: boolean) => void', ''], ['count', 'number', 'Shown next to the heart.'], ['label', 'string', 'Accessible name. Default “Like”.']] },
   ],
-  filters: [{ name: 'PopDropdown, FilterChips, SortList', install: 'filter-pills', demo: FiltersDemo, tall: true, code: `<PopDropdown label="Filters · 1" icon={<Filter />} tone="orange" active>
+  filters: [{ name: 'PopDropdown, FilterChips, SortList', dual: true, install: 'filter-pills', demo: FiltersDemo, tall: true, code: `<PopDropdown label="Filters · 1" icon={<Filter />} tone="orange" active>
   <FilterChips groups={groups} value={filters} onChange={setFilters} tone="orange" />
 </PopDropdown>
 <PopDropdown label="Sort" icon={<ArrowDownUp />} tone="violet">
@@ -112,8 +114,8 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
   ],
   progress: [
     { name: 'CircularProgress', install: 'doc-atoms', demo: CircularDemo, code: `<CircularProgress value={72} label="Progress" />`, props: [['value', 'number', '0 to 100.'], ['size / stroke', 'number', 'In pixels.'], ['tone', tone(''), 'Defaults to the accent.']] },
-    { name: 'Hourglass', install: 'feedback-kit', demo: HourglassDemo, code: `<Hourglass value={progress} label="Uploading" />`, props: [['value', 'number', '0 to 100; the sand follows it.'], ['size', 'number', 'Height in pixels.']] },
-    { name: 'LevelHeart, AvatarWithHeart', install: 'level-heart', register: 'expressive', demo: LevelsDemo, code: `<LevelHeart level={12} size="md" />
+    { name: 'Hourglass', dual: true, install: 'feedback-kit', demo: HourglassDemo, code: `<Hourglass value={progress} label="Uploading" />`, props: [['value', 'number', '0 to 100; the sand follows it.'], ['size', 'number', 'Height in pixels.']] },
+    { name: 'LevelHeart, AvatarWithHeart', dual: true, install: 'level-heart', demo: LevelsDemo, code: `<LevelHeart level={12} size="md" />
 <LevelHeart level={12} variant="pill" />
 <AvatarWithHeart level={12} avatar={<img src={me.avatar} alt="" />} />`, props: [['level', 'number', 'The tier is picked from it.'], ['tiers', 'LevelTier[]', 'Defaults to DEFAULT_TIERS.'], ['variant', "'inside' | 'pill'", '']] },
   ],
@@ -182,11 +184,11 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
   typewriter: [{ name: 'TypewriterText', install: 'motion-kit', demo: TypewriterDemo, code: `Small things, made <TypewriterText texts={['slowly.', 'with care.', 'to last.']} />`, props: [['texts', 'string[]', 'Phrases in turn.'], ['speed / pause', 'number', 'Ms per letter, ms before erasing.'], ['loop', 'boolean', '']] }],
   'wave-divider': [{ name: 'WaveDivider', install: 'motion-kit', demo: WaveDemo, code: `<WaveDivider tone="accent" />
 <WaveDivider tone="teal" flip animated={false} />`, props: [['tone', `'accent' | ${tone('')}`, ''], ['animated', 'boolean', 'Slow sideways drift.'], ['flip / height', 'boolean / number', '']] }],
-  'podcast-player': [{ name: 'PodcastMiniPlayer', install: 'content-kit', demo: PodcastDemo, code: `<PodcastMiniPlayer kicker="Episode 12" title="The art of doing nothing" src="/ep12.mp3" />`, props: [['src', 'string', 'Audio URL. Without it, a silent demo.'], ['title / kicker', 'string', ''], ['cover', 'ReactNode', '']] }],
+  'podcast-player': [{ name: 'PodcastMiniPlayer', dual: true, install: 'content-kit', demo: PodcastDemo, code: `<PodcastMiniPlayer kicker="Episode 12" title="The art of doing nothing" src="/ep12.mp3" />`, props: [['src', 'string', 'Audio URL. Without it, a silent demo.'], ['title / kicker', 'string', ''], ['cover', 'ReactNode', '']] }],
 
   'stats-bento': [
     { name: 'StatGrid', install: 'doc-atoms', demo: StatsDemo, code: `<StatGrid stats={[{ label: 'Readers', value: '2,480', icon: Users, tone: 'blue' }]} />`, props: [['stats', 'Stat[]', 'Label, value, icon, tone.']] },
-    { name: 'BentoGrid', install: 'doc-atoms', demo: BentoDemo, code: `<BentoGrid>
+    { name: 'BentoGrid', dual: true, install: 'doc-atoms', demo: BentoDemo, code: `<BentoGrid>
   <BentoItem tone="violet" className="col-span-2 row-span-2">…</BentoItem>
   <BentoItem>…</BentoItem>
 </BentoGrid>`, props: [['BentoItem tone', tone(''), 'Optional tint.']] },
@@ -198,7 +200,7 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
 />`, props: [['nodes', 'GraphNodeInput[]', 'Kinds: project, area, task, resource, seed.'], ['links', 'GraphLinkInput[]', ''], ['selected / onSelect', 'string | null', ''], ['height', 'number', '']] }],
   calendar: [
     { name: 'CalendarView', install: 'events-kit', demo: CalendarDemo, code: `<CalendarView events={events} onSelect={(e) => open(e)} locale="en-GB" />`, props: [['events', 'EventItem[]', 'Title, start, end, location, category, tone.'], ['weekStart', '0 | 1', 'Sunday or Monday.'], ['locale', 'string', '']] },
-    { name: 'EventCard', install: 'events-kit', demo: EventCardsDemo, code: `<EventCard event={event} onOpen={open} />
+    { name: 'EventCard', dual: true, install: 'events-kit', demo: EventCardsDemo, code: `<EventCard event={event} onOpen={open} />
 <EventCard event={past} past />`, props: [['event', 'EventItem', ''], ['past', 'boolean', 'Shows the replay line.'], ['onOpen', '(e) => void', 'Makes the whole card clickable.']] },
     { name: 'AddToCalendar, ShareButton', install: 'events-kit', demo: EventActionsDemo, code: `<AddToCalendar event={event} />
 <ShareButton url={location.href} title={event.title} />`, props: [['event', 'EventItem', 'Google Calendar link or an .ics download.'], ['url / title', 'string', 'Native share sheet, else copy.']] },
@@ -206,7 +208,7 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
 <HandDrawnArrow className="h-8 w-16" />
 <HandDrawnCircle />`, props: [['className', 'string', 'Size and colour (currentColor).']] },
   ],
-  'comment-thread': [{ name: 'CommentThread', install: 'comment-thread', demo: CommentsDemo, tall: true, code: `<CommentThread
+  'comment-thread': [{ name: 'CommentThread', dual: true, install: 'comment-thread', demo: CommentsDemo, tall: true, code: `<CommentThread
   comments={comments}
   onCommentsChange={setComments}
   me="You"
@@ -218,12 +220,12 @@ var(--ui-green-bg)  var(--ui-green-edge)  var(--ui-green-ink)`, props: [['data-t
   ambience: [{ name: 'AmbiencePlayer', install: 'ambience-player', demo: AmbienceDemo, code: `<AmbiencePlayer label="Ambience" />`, props: [['label', 'string', 'Button text.']] }],
   breathing: [{ name: 'BreathingCircle', install: 'wellbeing-kit', demo: BreathingDemo, code: `<BreathingCircle pattern={{ inhale: 4, hold: 7, exhale: 8 }} />`, props: [['pattern', 'BreathPattern', 'Seconds for inhale, hold, exhale, rest.'], ['size', 'number', '']] }],
   pomodoro: [{ name: 'PomodoroPetals', install: 'wellbeing-kit', demo: PomodoroDemo, code: `<PomodoroPetals minutes={25} petals={12} onDone={ring} />`, props: [['minutes / petals', 'number', ''], ['onDone', '() => void', ''], ['speed', 'number', 'Speeds the clock up, for demos.']] }],
-  'gratitude-sky': [{ name: 'GratitudeSky', install: 'wellbeing-kit', demo: GratitudeDemo, code: `<GratitudeSky stars={stars} onAdd={(text) => add(text)} />`, props: [['stars', 'GratitudeStar[]', 'Id and text; positions are stable per id.'], ['onAdd', '(text) => void', '']] }],
+  'gratitude-sky': [{ name: 'GratitudeSky', dual: true, install: 'wellbeing-kit', demo: GratitudeDemo, code: `<GratitudeSky stars={stars} onAdd={(text) => add(text)} />`, props: [['stars', 'GratitudeStar[]', 'Id and text; positions are stable per id.'], ['onAdd', '(text) => void', '']] }],
   'worry-shredder': [{ name: 'WorryShredder', install: 'wellbeing-kit', demo: ShredderDemo, code: `<WorryShredder doneText="Gone. Take a breath." />`, props: [['placeholder / doneText', 'string', 'Nothing typed is stored.']] }],
   kintsugi: [{ name: 'KintsugiCard', install: 'wellbeing-kit', demo: KintsugiDemo, code: `<KintsugiCard caption={['Something broke…', 'Mended, and more beautiful.']}>
   <p>There is a crack in everything.</p>
 </KintsugiCard>`, props: [['caption', '[string, string]', 'Before and after mending.']] }],
   'tea-timer': [{ name: 'TeaTimer', install: 'wellbeing-kit', demo: TeaDemo, code: `<TeaTimer teas={[{ id: 'green', label: 'Green', seconds: 120 }]} />`, props: [['teas', 'TeaKind[]', 'Defaults to green, black and herbal.']] }],
-  'moon-phase': [{ name: 'MoonPhaseCard', install: 'wellbeing-kit', demo: MoonDemo, code: `<MoonPhaseCard date={new Date()} notes={{ 'Full moon': 'A good night for a walk.' }} />
+  'moon-phase': [{ name: 'MoonPhaseCard', dual: true, install: 'wellbeing-kit', demo: MoonDemo, code: `<MoonPhaseCard date={new Date()} notes={{ 'Full moon': 'A good night for a walk.' }} />
 moonPhase(new Date()) // { age, illumination, name }`, props: [['date', 'Date', 'Defaults to now.'], ['notes', 'Partial<Record<MoonPhaseName, string>>', 'A line per phase.']] }],
 };

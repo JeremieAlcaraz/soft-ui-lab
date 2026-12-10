@@ -1,60 +1,322 @@
 {
   "site": "https://ui.jeremiealcaraz.com",
   "categories": [
-    { "id": "foundations", "section": "foundations", "label": "Foundations" },
-    { "id": "actions", "section": "components", "label": "Actions & input" },
-    { "id": "feedback", "section": "components", "label": "Feedback & status" },
-    { "id": "overlays", "section": "components", "label": "Overlays" },
-    { "id": "content", "section": "components", "label": "Reading & content" },
-    { "id": "organisation", "section": "components", "label": "Organisation" },
-    { "id": "lab", "section": "lab", "label": "Companions & rituals" }
+    {
+      "id": "foundations",
+      "section": "foundations",
+      "label": "Foundations"
+    },
+    {
+      "id": "actions",
+      "section": "components",
+      "label": "Actions & input"
+    },
+    {
+      "id": "feedback",
+      "section": "components",
+      "label": "Feedback & status"
+    },
+    {
+      "id": "overlays",
+      "section": "components",
+      "label": "Overlays"
+    },
+    {
+      "id": "content",
+      "section": "components",
+      "label": "Reading & content"
+    },
+    {
+      "id": "organisation",
+      "section": "components",
+      "label": "Organisation"
+    },
+    {
+      "id": "lab",
+      "section": "lab",
+      "label": "Companions & rituals"
+    }
   ],
   "pages": [
-    { "slug": "tokens", "category": "foundations", "title": "Tokens & themes", "register": "calm", "summary": "Surfaces, one ink scale, one accent, eight semantic trios, radii, shadows and type. A theme only redefines these variables." },
-
-    { "slug": "buttons", "category": "actions", "title": "Buttons", "register": "calm", "summary": "A magnetic button that leans toward the pointer, a confetti button and a hold-to-confirm button against impulsive clicks." },
-    { "slug": "switch", "category": "actions", "title": "Switch", "register": "calm", "summary": "An accessible switch row with a label, a hint and a springy thumb." },
-    { "slug": "reactions", "category": "actions", "title": "Reactions", "register": "expressive", "summary": "Emoji reactions that bloom from a pill, and a like button whose heart pops into sparks." },
-    { "slug": "filters", "category": "actions", "title": "Filters & sort", "register": "expressive", "summary": "Dropdown pills holding filter chips and a sort list." },
-    { "slug": "mood-slider", "category": "actions", "title": "Mood slider", "register": "calm", "summary": "A slider whose card colour drifts between two tones as you move it." },
-    { "slug": "sentiment-poll", "category": "actions", "title": "Sentiment poll", "register": "calm", "summary": "A one-tap feeling poll that behaves as a radio group." },
-
-    { "slug": "notifications", "category": "feedback", "title": "Notifications", "register": "calm", "summary": "An inbox popover with expandable notes, a notification dialog and a toast." },
-    { "slug": "skeleton", "category": "feedback", "title": "Skeleton", "register": "calm", "summary": "Soft loading placeholders: a block primitive and a ready-made card." },
-    { "slug": "typing-indicator", "category": "feedback", "title": "Typing indicator", "register": "calm", "summary": "Three bouncing dots and a short line for “someone is typing”." },
-    { "slug": "badges", "category": "feedback", "title": "Badges", "register": "calm", "summary": "Small labels in the semantic tones: an uppercase pill and a rounded badge with a live dot." },
-    { "slug": "progress", "category": "feedback", "title": "Progress", "register": "calm", "summary": "A progress ring, an hourglass that follows a value, and level badges by tier." },
-
-    { "slug": "command-palette", "category": "overlays", "title": "Command palette", "register": "calm", "summary": "A keyboard-first search dialog with tinted kind badges. Try ⌘K anywhere on this site." },
-    { "slug": "dialogs", "category": "overlays", "title": "Dialogs", "register": "calm", "summary": "A frosted dialog, and a calm reading modal with chapters, pages and paper tones." },
-    { "slug": "tooltip", "category": "overlays", "title": "Tooltip term", "register": "calm", "summary": "A dotted-underline word that shows its definition on hover or focus." },
-
-    { "slug": "reading-progress", "category": "content", "title": "Reading progress", "register": "calm", "summary": "Three ways to show progress through a text: a floating table of contents, a filling heart and a thin bar." },
-    { "slug": "margin-notes", "category": "content", "title": "Margin notes", "register": "calm", "summary": "Select text, leave a note, find it again in the margin. Highlights survive small edits." },
-    { "slug": "callout", "category": "content", "title": "Callout", "register": "calm", "summary": "A tinted note block: info, tip, warning or danger." },
-    { "slug": "accordion", "category": "content", "title": "Accordion", "register": "calm", "summary": "Calm collapsible rows, one open at a time or several." },
-    { "slug": "steps", "category": "content", "title": "Steps & timeline", "register": "calm", "summary": "A dated timeline, and numbered steps on a rail with done, current and upcoming states." },
-    { "slug": "quote-rating", "category": "content", "title": "Quote & rating", "register": "calm", "summary": "A pull quote with its source, and a star rating." },
-    { "slug": "cards", "category": "content", "title": "Cards", "register": "calm", "summary": "A frosted card, a card that tilts under the pointer, and content revealed through frosted glass." },
-    { "slug": "before-after", "category": "content", "title": "Before / after", "register": "calm", "summary": "Compare two layers with a draggable split that also works with the keyboard." },
-    { "slug": "typewriter", "category": "content", "title": "Typewriter text", "register": "calm", "summary": "Phrases typed letter by letter, then erased. Screen readers get the text at once." },
-    { "slug": "wave-divider", "category": "content", "title": "Wave divider", "register": "calm", "summary": "A calm two-layer wave to separate sections, drifting slowly." },
-    { "slug": "podcast-player", "category": "content", "title": "Podcast player", "register": "calm", "summary": "A compact episode player with a seekable waveform." },
-
-    { "slug": "stats-bento", "category": "organisation", "title": "Stats & bento", "register": "calm", "summary": "Key numbers in a grid of cards, and a bento grid of small blocks." },
-    { "slug": "local-graph", "category": "organisation", "title": "Local graph", "register": "calm", "summary": "A draggable, zoomable graph around one project, with a small built-in force layout." },
-    { "slug": "calendar", "category": "organisation", "title": "Calendar & events", "register": "calm", "summary": "A month and list calendar, event cards, add-to-calendar and share, and hand-drawn marks." },
-    { "slug": "comment-thread", "category": "organisation", "title": "Comment thread", "register": "calm", "summary": "Nested replies with likes, inline replies, folding and a pluggable reply drafter." },
-
-    { "slug": "cat-chat", "category": "lab", "title": "Cat chat", "register": "expressive", "summary": "A cat whose eyes follow your cursor. It grooms, then dozes. Click it to chat; replies are pluggable." },
-    { "slug": "paw-envelope", "category": "lab", "title": "Paw envelope", "register": "expressive", "summary": "An envelope with a peeking paw that squashes open into a little inbox." },
-    { "slug": "ambience", "category": "lab", "title": "Ambience player", "register": "expressive", "summary": "Rain, birds or a fireplace, generated live with the Web Audio API." },
-    { "slug": "breathing", "category": "lab", "title": "Breathing circle", "register": "expressive", "summary": "A guided breathing circle, box breathing by default." },
-    { "slug": "pomodoro", "category": "lab", "title": "Pomodoro petals", "register": "expressive", "summary": "A focus timer that grows one petal per slice of time." },
-    { "slug": "gratitude-sky", "category": "lab", "title": "Gratitude sky", "register": "expressive", "summary": "A sky that gains a star for each small joy." },
-    { "slug": "worry-shredder", "category": "lab", "title": "Worry shredder", "register": "expressive", "summary": "Type a worry and watch it fall apart. Nothing is stored." },
-    { "slug": "kintsugi", "category": "lab", "title": "Kintsugi card", "register": "expressive", "summary": "A cracked card that mends with gold when clicked." },
-    { "slug": "tea-timer", "category": "lab", "title": "Tea timer", "register": "expressive", "summary": "A steeping timer with steam while it runs." },
-    { "slug": "moon-phase", "category": "lab", "title": "Moon phase", "register": "expressive", "summary": "Tonight’s moon, drawn from the real phase." }
+    {
+      "slug": "tokens",
+      "category": "foundations",
+      "title": "Tokens & themes",
+      "register": "calm",
+      "summary": "Surfaces, one ink scale, one accent, eight semantic trios, radii, shadows and type. A theme only redefines these variables."
+    },
+    {
+      "slug": "buttons",
+      "category": "actions",
+      "title": "Buttons",
+      "register": "calm",
+      "summary": "A magnetic button that leans toward the pointer, a confetti button and a hold-to-confirm button against impulsive clicks."
+    },
+    {
+      "slug": "switch",
+      "category": "actions",
+      "title": "Switch",
+      "register": "calm",
+      "summary": "An accessible switch row with a label, a hint and a springy thumb."
+    },
+    {
+      "slug": "reactions",
+      "category": "actions",
+      "title": "Reactions",
+      "register": "expressive",
+      "summary": "Emoji reactions that bloom from a pill, and a like button whose heart pops into sparks."
+    },
+    {
+      "slug": "filters",
+      "category": "actions",
+      "title": "Filters & sort",
+      "register": "calm",
+      "summary": "Dropdown pills holding filter chips and a sort list."
+    },
+    {
+      "slug": "mood-slider",
+      "category": "actions",
+      "title": "Mood slider",
+      "register": "calm",
+      "summary": "A slider whose card colour drifts between two tones as you move it."
+    },
+    {
+      "slug": "sentiment-poll",
+      "category": "actions",
+      "title": "Sentiment poll",
+      "register": "calm",
+      "summary": "A one-tap feeling poll that behaves as a radio group."
+    },
+    {
+      "slug": "notifications",
+      "category": "feedback",
+      "title": "Notifications",
+      "register": "calm",
+      "summary": "An inbox popover with expandable notes, a notification dialog and a toast."
+    },
+    {
+      "slug": "skeleton",
+      "category": "feedback",
+      "title": "Skeleton",
+      "register": "calm",
+      "summary": "Soft loading placeholders: a block primitive and a ready-made card."
+    },
+    {
+      "slug": "typing-indicator",
+      "category": "feedback",
+      "title": "Typing indicator",
+      "register": "calm",
+      "summary": "Three bouncing dots and a short line for “someone is typing”."
+    },
+    {
+      "slug": "badges",
+      "category": "feedback",
+      "title": "Badges",
+      "register": "calm",
+      "summary": "Small labels in the semantic tones: an uppercase pill and a rounded badge with a live dot."
+    },
+    {
+      "slug": "progress",
+      "category": "feedback",
+      "title": "Progress",
+      "register": "calm",
+      "summary": "A progress ring, an hourglass that follows a value, and level badges by tier."
+    },
+    {
+      "slug": "command-palette",
+      "category": "overlays",
+      "title": "Command palette",
+      "register": "calm",
+      "summary": "A keyboard-first search dialog with tinted kind badges. Try ⌘K anywhere on this site."
+    },
+    {
+      "slug": "dialogs",
+      "category": "overlays",
+      "title": "Dialogs",
+      "register": "calm",
+      "summary": "A frosted dialog, and a calm reading modal with chapters, pages and paper tones."
+    },
+    {
+      "slug": "tooltip",
+      "category": "overlays",
+      "title": "Tooltip term",
+      "register": "calm",
+      "summary": "A dotted-underline word that shows its definition on hover or focus."
+    },
+    {
+      "slug": "reading-progress",
+      "category": "content",
+      "title": "Reading progress",
+      "register": "calm",
+      "summary": "Three ways to show progress through a text: a floating table of contents, a filling heart and a thin bar."
+    },
+    {
+      "slug": "margin-notes",
+      "category": "content",
+      "title": "Margin notes",
+      "register": "calm",
+      "summary": "Select text, leave a note, find it again in the margin. Highlights survive small edits."
+    },
+    {
+      "slug": "callout",
+      "category": "content",
+      "title": "Callout",
+      "register": "calm",
+      "summary": "A tinted note block: info, tip, warning or danger."
+    },
+    {
+      "slug": "accordion",
+      "category": "content",
+      "title": "Accordion",
+      "register": "calm",
+      "summary": "Calm collapsible rows, one open at a time or several."
+    },
+    {
+      "slug": "steps",
+      "category": "content",
+      "title": "Steps & timeline",
+      "register": "calm",
+      "summary": "A dated timeline, and numbered steps on a rail with done, current and upcoming states."
+    },
+    {
+      "slug": "quote-rating",
+      "category": "content",
+      "title": "Quote & rating",
+      "register": "calm",
+      "summary": "A pull quote with its source, and a star rating."
+    },
+    {
+      "slug": "cards",
+      "category": "content",
+      "title": "Cards",
+      "register": "calm",
+      "summary": "A frosted card, a card that tilts under the pointer, and content revealed through frosted glass."
+    },
+    {
+      "slug": "before-after",
+      "category": "content",
+      "title": "Before / after",
+      "register": "calm",
+      "summary": "Compare two layers with a draggable split that also works with the keyboard."
+    },
+    {
+      "slug": "typewriter",
+      "category": "content",
+      "title": "Typewriter text",
+      "register": "calm",
+      "summary": "Phrases typed letter by letter, then erased. Screen readers get the text at once."
+    },
+    {
+      "slug": "wave-divider",
+      "category": "content",
+      "title": "Wave divider",
+      "register": "calm",
+      "summary": "A calm two-layer wave to separate sections, drifting slowly."
+    },
+    {
+      "slug": "podcast-player",
+      "category": "content",
+      "title": "Podcast player",
+      "register": "calm",
+      "summary": "A compact episode player with a seekable waveform."
+    },
+    {
+      "slug": "stats-bento",
+      "category": "organisation",
+      "title": "Stats & bento",
+      "register": "calm",
+      "summary": "Key numbers in a grid of cards, and a bento grid of small blocks."
+    },
+    {
+      "slug": "local-graph",
+      "category": "organisation",
+      "title": "Local graph",
+      "register": "calm",
+      "summary": "A draggable, zoomable graph around one project, with a small built-in force layout."
+    },
+    {
+      "slug": "calendar",
+      "category": "organisation",
+      "title": "Calendar & events",
+      "register": "calm",
+      "summary": "A month and list calendar, event cards, add-to-calendar and share, and hand-drawn marks."
+    },
+    {
+      "slug": "comment-thread",
+      "category": "organisation",
+      "title": "Comment thread",
+      "register": "calm",
+      "summary": "Nested replies with likes, inline replies, folding and a pluggable reply drafter."
+    },
+    {
+      "slug": "cat-chat",
+      "category": "lab",
+      "title": "Cat chat",
+      "register": "expressive",
+      "summary": "A cat whose eyes follow your cursor. It grooms, then dozes. Click it to chat; replies are pluggable."
+    },
+    {
+      "slug": "paw-envelope",
+      "category": "lab",
+      "title": "Paw envelope",
+      "register": "expressive",
+      "summary": "An envelope with a peeking paw that squashes open into a little inbox."
+    },
+    {
+      "slug": "ambience",
+      "category": "lab",
+      "title": "Ambience player",
+      "register": "expressive",
+      "summary": "Rain, birds or a fireplace, generated live with the Web Audio API."
+    },
+    {
+      "slug": "breathing",
+      "category": "lab",
+      "title": "Breathing circle",
+      "register": "expressive",
+      "summary": "A guided breathing circle, box breathing by default."
+    },
+    {
+      "slug": "pomodoro",
+      "category": "lab",
+      "title": "Pomodoro petals",
+      "register": "expressive",
+      "summary": "A focus timer that grows one petal per slice of time."
+    },
+    {
+      "slug": "gratitude-sky",
+      "category": "lab",
+      "title": "Gratitude sky",
+      "register": "calm",
+      "summary": "A sky that gains a star for each small joy."
+    },
+    {
+      "slug": "worry-shredder",
+      "category": "lab",
+      "title": "Worry shredder",
+      "register": "expressive",
+      "summary": "Type a worry and watch it fall apart. Nothing is stored."
+    },
+    {
+      "slug": "kintsugi",
+      "category": "lab",
+      "title": "Kintsugi card",
+      "register": "expressive",
+      "summary": "A cracked card that mends with gold when clicked."
+    },
+    {
+      "slug": "tea-timer",
+      "category": "lab",
+      "title": "Tea timer",
+      "register": "expressive",
+      "summary": "A steeping timer with steam while it runs."
+    },
+    {
+      "slug": "moon-phase",
+      "category": "lab",
+      "title": "Moon phase",
+      "register": "calm",
+      "summary": "Tonight’s moon, drawn from the real phase."
+    }
   ]
 }

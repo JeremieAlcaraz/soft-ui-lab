@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AlertTriangle, Info, Lightbulb, OctagonAlert, Star } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { useRegister, type Register } from '../lib/register';
 
 export type AtomTone = 'neutral' | 'teal' | 'indigo' | 'blue' | 'violet' | 'orange' | 'green' | 'red';
 const trio = (t: AtomTone) => ({ background: `var(--ui-${t}-bg)`, borderColor: `var(--ui-${t}-edge)`, color: `var(--ui-${t}-ink)` });
@@ -56,9 +57,11 @@ export function BentoGrid({ children, className }: { children: ReactNode; classN
   return <div className={cn('grid auto-rows-[8rem] grid-cols-2 gap-3 sm:grid-cols-4', className)}>{children}</div>;
 }
 
-export function BentoItem({ children, tone, className }: { children: ReactNode; tone?: AtomTone; className?: string }) {
+export function BentoItem({ children, tone, register, className }: { children: ReactNode; tone?: AtomTone; /** Calm ignores the tint fill and keeps neutral tiles. */ register?: Register; className?: string }) {
+  const expressive = useRegister(register) === 'expressive';
+  const tinted = tone && expressive;
   return (
-    <div className={cn('flex flex-col justify-between rounded-ui-2xl border p-4', !tone && 'border-line bg-surface-2 text-ink', className)} style={tone ? trio(tone) : undefined}>
+    <div className={cn('flex flex-col justify-between rounded-ui-2xl border p-4', !tinted && 'border-line bg-surface-2 text-ink', className)} style={tinted ? trio(tone) : undefined}>
       {children}
     </div>
   );

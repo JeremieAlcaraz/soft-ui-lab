@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode,
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { Check, Frown, Meh, Smile } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { useRegister, type Register } from '../lib/register';
 
 type Tone = 'neutral' | 'teal' | 'indigo' | 'blue' | 'violet' | 'orange' | 'green' | 'red';
 
@@ -95,10 +96,12 @@ export function HoldButton({ children, duration = 1600, onConfirm, doneLabel = '
 
 /* ------------------------------------------------------------------ */
 
-export interface HourglassProps { /** 0 to 100. */ value: number; size?: number; label?: string; className?: string }
+export interface HourglassProps { /** 0 to 100. */ value: number; size?: number; label?: string; /** Calm: accent sand. Expressive: warm orange sand. */ register?: Register; className?: string }
 
 /** An hourglass whose sand follows a progress value. */
-export function Hourglass({ value, size = 96, label = 'Progress', className }: HourglassProps) {
+export function Hourglass({ value, size = 96, label = 'Progress', register, className }: HourglassProps) {
+  const calm = useRegister(register) === 'calm';
+  const sand = calm ? 'var(--ui-accent)' : 'var(--ui-orange-edge)';
   const p = Math.min(100, Math.max(0, value)) / 100;
   const reduce = useReducedMotion();
   const id = useId().replace(/:/g, '');
@@ -108,10 +111,10 @@ export function Hourglass({ value, size = 96, label = 'Progress', className }: H
         <clipPath id={`${id}t`}><path d="M12 10 H48 C48 30 32 38 30 45 C28 38 12 30 12 10Z" /></clipPath>
         <clipPath id={`${id}b`}><path d="M30 45 C32 52 48 60 48 80 H12 C12 60 28 52 30 45Z" /></clipPath>
       </defs>
-      <rect x="12" y={10 + 35 * p} width="36" height="35" clipPath={`url(#${id}t)`} fill="var(--ui-orange-edge)" />
-      <rect x="12" y={80 - 35 * p} width="36" height="35" clipPath={`url(#${id}b)`} fill="var(--ui-orange-edge)" />
+      <rect x="12" y={10 + 35 * p} width="36" height="35" clipPath={`url(#${id}t)`} fill={sand} />
+      <rect x="12" y={80 - 35 * p} width="36" height="35" clipPath={`url(#${id}b)`} fill={sand} />
       {p > 0 && p < 1 && (
-        <motion.line x1="30" y1="44" x2="30" y2={80 - 35 * p} stroke="var(--ui-orange-ink)" strokeWidth="1" strokeDasharray="2 3" animate={reduce ? undefined : { strokeDashoffset: [0, -10] }} transition={{ duration: 0.6, repeat: Infinity, ease: 'linear' }} />
+        <motion.line x1="30" y1="44" x2="30" y2={80 - 35 * p} stroke={calm ? 'var(--ui-accent-ink)' : 'var(--ui-orange-ink)'} strokeWidth="1" strokeDasharray="2 3" animate={reduce ? undefined : { strokeDashoffset: [0, -10] }} transition={{ duration: 0.6, repeat: Infinity, ease: 'linear' }} />
       )}
       <path d="M12 10 H48 C48 30 32 38 30 45 C32 52 48 60 48 80 H12 C12 60 28 52 30 45 C28 38 12 30 12 10Z" fill="none" stroke="var(--ui-line-strong)" strokeWidth="2" strokeLinejoin="round" />
       <rect x="6" y="4" width="48" height="6" rx="3" fill="var(--ui-muted)" />

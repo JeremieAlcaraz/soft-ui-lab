@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Code2, Copy, Eye } from 'lucide-react';
 import { cn } from '@soft-ui-lab/ui';
 import { Link } from './router';
+import { useRegisterCtl } from './layout';
 import { allCatalog, allCategories, allPages } from './extras';
 import { neighbours, pagePath, type PageMeta, type Register } from './routes';
 
@@ -20,6 +21,17 @@ export function RegisterBadge({ register }: { register: Register }) {
     : <span className="rounded-ui-pill border px-2.5 py-0.5 text-[11px] font-medium" style={{ borderColor: 'var(--ui-violet-edge)', color: 'var(--ui-violet-ink)', background: 'var(--ui-violet-bg)' }}>Expressive</span>;
 }
 
+function RegisterToggle() {
+  const { value, set } = useRegisterCtl();
+  return (
+    <div role="radiogroup" aria-label="Variant" className="inline-flex rounded-ui-pill border border-line-strong p-0.5 text-[11px] font-medium">
+      {(['calm', 'expressive'] as const).map((r) => (
+        <button key={r} type="button" role="radio" aria-checked={value === r} onClick={() => set(r)} className={cn('cursor-pointer rounded-ui-pill px-2.5 py-0.5 transition', value === r ? 'bg-accent-soft text-accent-ink' : 'text-muted hover:text-ink')}>{r === 'calm' ? 'Calm' : 'Expressive'}</button>
+      ))}
+    </div>
+  );
+}
+
 export function DocPage({ page }: { page: PageMeta }) {
   const tabs = allCatalog[page.slug] ?? [];
   const [index, setIndex] = useState(0);
@@ -30,6 +42,7 @@ export function DocPage({ page }: { page: PageMeta }) {
   const { prev, next } = neighbours(page, allPages);
   const install = tab?.install && `npx shadcn add https://ui.jeremiealcaraz.com/r/${tab.install}.json`;
   const Demo = tab?.demo;
+  const props = tab ? [...(tab.props ?? []), ...(tab.dual ? [['register', "'calm' | 'expressive'", 'Calm follows the charter, expressive keeps the tints. Defaults to the nearest RegisterProvider, else calm.'] as const] : [])] : [];
 
   return (
     <article className="max-w-4xl">
@@ -40,7 +53,7 @@ export function DocPage({ page }: { page: PageMeta }) {
       <h1 className="mt-2 font-display text-3xl font-[var(--ui-display-weight)] tracking-[var(--ui-display-tracking)] text-strong sm:text-4xl">{page.title}</h1>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-body">{page.summary}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <RegisterBadge register={tab?.register ?? page.register} />
+        {tab?.dual ? <RegisterToggle /> : <RegisterBadge register={tab?.register ?? page.register} />}
         {tabs.length > 1 && <span className="rounded-ui-pill border border-line px-2.5 py-0.5 text-[11px] text-muted">{tabs.length} components</span>}
       </div>
 
@@ -83,14 +96,14 @@ export function DocPage({ page }: { page: PageMeta }) {
             </div>
           )}
 
-          {tab.props && tab.props.length > 0 && (
+          {props.length > 0 && (
             <div className="mt-6">
               <h2 className="mb-2 text-sm font-semibold text-strong">Props</h2>
               <div className="overflow-x-auto rounded-ui-xl ring-1 ring-line">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-surface-2 text-xs text-muted"><tr><th className="px-4 py-2 font-medium">Name</th><th className="px-4 py-2 font-medium">Type</th><th className="px-4 py-2 font-medium">Description</th></tr></thead>
                   <tbody className="divide-y divide-line bg-surface">
-                    {tab.props.map(([n, t, d]) => (
+                    {props.map(([n, t, d]) => (
                       <tr key={n}><td className="px-4 py-2.5 align-top font-mono text-xs whitespace-nowrap text-strong">{n}</td><td className="px-4 py-2.5 align-top font-mono text-xs text-accent-ink">{t}</td><td className="px-4 py-2.5 align-top text-body">{d}</td></tr>
                     ))}
                   </tbody>

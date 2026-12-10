@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../lib/cn';
+import { accentStep, useRegister, type Register } from '../lib/register';
 
 export type LevelTone = 'red' | 'violet' | 'green' | 'orange' | 'blue' | 'indigo';
 
@@ -34,18 +35,23 @@ export interface LevelHeartProps {
   /** "inside": number in the heart; "pill": heart + tier name. */
   variant?: 'inside' | 'pill';
   tiers?: LevelTier[];
+  /** Calm: an accent ramp. Expressive: one colour per tier. */
+  register?: Register;
   className?: string;
 }
 
 /** A chubby level heart whose colour follows the tier. Pops when the level changes. */
-export function LevelHeart({ level, size = 'md', variant = 'inside', tiers, className }: LevelHeartProps) {
+export function LevelHeart({ level, size = 'md', variant = 'inside', tiers, register, className }: LevelHeartProps) {
   const tier = tierFor(level, tiers);
+  const list = tiers ?? DEFAULT_TIERS;
+  const calm = useRegister(register) === 'calm';
+  const step = accentStep(list.indexOf(tier) / Math.max(1, list.length - 1));
   const grad = useId();
   const reduce = useReducedMotion();
   const px = sizes[size];
-  const edge = `var(--ui-${tier.tone}-edge)`;
-  const ink = `var(--ui-${tier.tone}-ink)`;
-  const bg = `var(--ui-${tier.tone}-bg)`;
+  const edge = calm ? step.edge : `var(--ui-${tier.tone}-edge)`;
+  const ink = calm ? step.ink : `var(--ui-${tier.tone}-ink)`;
+  const bg = calm ? step.bg : `var(--ui-${tier.tone}-bg)`;
 
   const heart = (withText: boolean) => (
     <svg width={px} height={px} viewBox="0 0 24 24" aria-hidden style={{ filter: `drop-shadow(0 4px 6px color-mix(in oklab, ${ink} 30%, transparent))` }}>
@@ -89,6 +95,8 @@ export interface AvatarWithHeartProps {
   avatar: ReactNode;
   size?: 'sm' | 'md' | 'lg';
   tiers?: LevelTier[];
+  /** Calm: an accent ramp. Expressive: one colour per tier. */
+  register?: Register;
   className?: string;
 }
 
@@ -96,21 +104,25 @@ const frames = { sm: 'size-16 text-3xl', md: 'size-24 text-5xl', lg: 'size-32 te
 const badge = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 
 /** An avatar in a tier-coloured halo, with its level heart tucked underneath. */
-export function AvatarWithHeart({ level, avatar, size = 'md', tiers, className }: AvatarWithHeartProps) {
+export function AvatarWithHeart({ level, avatar, size = 'md', tiers, register, className }: AvatarWithHeartProps) {
   const tier = tierFor(level, tiers);
+  const list = tiers ?? DEFAULT_TIERS;
+  const calm = useRegister(register) === 'calm';
+  const step = accentStep(list.indexOf(tier) / Math.max(1, list.length - 1));
+  const halo = calm ? `conic-gradient(from 0deg, ${step.edge}, ${step.bg}, ${step.edge})` : `conic-gradient(from 0deg, var(--ui-${tier.tone}-edge), var(--ui-${tier.tone}-bg), var(--ui-${tier.tone}-edge))`;
   const reduce = useReducedMotion();
   return (
     <span className={cn('relative inline-flex', className)}>
       <motion.span
         aria-hidden
         className="absolute -inset-1.5 rounded-full"
-        style={{ background: `conic-gradient(from 0deg, var(--ui-${tier.tone}-edge), var(--ui-${tier.tone}-bg), var(--ui-${tier.tone}-edge))` }}
+        style={{ background: halo }}
         animate={reduce ? undefined : { rotate: 360 }}
         transition={{ repeat: Infinity, duration: 12, ease: 'linear' }}
       />
       <span className={cn('relative grid place-items-center overflow-hidden rounded-full border-4 border-surface bg-surface-2 shadow-ui', frames[size])}>{avatar}</span>
       <span className="absolute -bottom-3 left-1/2 z-10 -translate-x-1/2">
-        <LevelHeart level={level} size={badge[size]} tiers={tiers} />
+        <LevelHeart level={level} size={badge[size]} tiers={tiers} register={register} />
       </span>
     </span>
   );

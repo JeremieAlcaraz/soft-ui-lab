@@ -2,9 +2,9 @@
 
 Small, gentle React components that share one design language.
 
-**Live gallery: [ui.jeremiealcaraz.com](https://ui.jeremiealcaraz.com)**
+**Docs and live demos: [ui.jeremiealcaraz.com](https://ui.jeremiealcaraz.com)**: one page per component, with a preview, the code, the install command and the props.
 
-![The gallery in the light, dark and soft themes](docs/media/themes.webp)
+![The docs site in the light, dark and soft themes](docs/media/themes.webp)
 
 <table>
   <tr>
@@ -44,13 +44,21 @@ Every component reads the same `--ui-*` CSS variables and nothing else, so a who
 | --- | --- |
 | `packages/tokens` | The design tokens (`tokens.css`) and a Tailwind CSS v4 bridge (`theme.css`) that exposes them as utilities: `bg-surface`, `text-ink`, `rounded-ui-xl`, `shadow-ui-pop`… |
 | `packages/ui` | The components, built with React 19 and Motion. No hard-coded colours (a test enforces it). |
-| `apps/site` | The gallery, with a light / dark / soft switcher. |
+| `apps/site` | The docs site: Foundations, Components by use, and a Lab of playful pieces. Each page is pre-rendered for clean URLs. |
 | `registry.json` | A [shadcn](https://ui.shadcn.com/docs/registry) registry, built into `apps/site/public/r/`. |
 
 ### Themes
 
 - **Light / Dark**: neutral and precise. An ink scale made from one hue at several opacities, a single blue accent, hairline shadows, Inter.
 - **Soft**: warm paper, ink-blue text, peach / sage / lavender / honey accents, Instrument Serif for display text, rounder shapes, tinted shadows.
+
+### Calm and expressive
+
+Components that use colour for fun (comment cards, filter pills, level hearts, event covers, the moon card…) come in two registers. **Calm** is the default and sticks to neutrals and the accent. **Expressive** keeps the tinted, playful look. Pick one per component with `register="calm" | "expressive"`, or for a whole tree:
+
+```tsx
+<RegisterProvider value="expressive">…</RegisterProvider>
+```
 
 A theme only redefines variables. To make your own, copy the `[data-theme="soft"]` block in `packages/tokens/src/tokens.css` and change the values.
 

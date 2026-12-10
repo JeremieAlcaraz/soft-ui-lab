@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'reac
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Coffee, Flower2, Pause, Play, RotateCcw, Scissors, Sparkles, Star } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { useRegister, type Register } from '../lib/register';
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
@@ -188,19 +189,20 @@ const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.im
 export const starPosition = (id: string) => { const h = hash(id); return { x: 6 + (h % 8800) / 100, y: 10 + ((h >>> 13) % 6000) / 100 }; };
 
 /** A night sky that gains a star for each small joy. Focus or hover a star to read it. */
-export function GratitudeSky({ stars, onAdd, placeholder = 'A small joy from today…', className }: { stars: GratitudeStar[]; onAdd: (text: string) => void; placeholder?: string; className?: string }) {
+export function GratitudeSky({ stars, onAdd, placeholder = 'A small joy from today…', register, className }: { stars: GratitudeStar[]; onAdd: (text: string) => void; placeholder?: string; /** Calm: a quiet surface and accent stars. Expressive: a night sky. */ register?: Register; className?: string }) {
+  const calm = useRegister(register) === 'calm';
   const [text, setText] = useState('');
   const fid = useId();
   return (
-    <div className={cn('relative h-80 overflow-hidden rounded-ui-2xl border p-6', className)} style={{ background: 'var(--ui-indigo-bg)', borderColor: 'var(--ui-indigo-edge)', color: 'var(--ui-indigo-ink)' }}>
-      <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)', backgroundSize: '46px 46px' }} />
+    <div className={cn('relative h-80 overflow-hidden rounded-ui-2xl border p-6', className)} style={calm ? { background: 'var(--ui-surface-2)', borderColor: 'var(--ui-line)', color: 'var(--ui-ink)' } : { background: 'var(--ui-indigo-bg)', borderColor: 'var(--ui-indigo-edge)', color: 'var(--ui-indigo-ink)' }}>
+      <div aria-hidden className={cn('absolute inset-0', calm ? 'opacity-15' : 'opacity-40')} style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)', backgroundSize: '46px 46px' }} />
       <ul aria-label="Stars" className="contents">
         {stars.map((s) => {
           const p = starPosition(s.id);
           return (
             <motion.li key={s.id} className="group absolute" style={{ left: `${p.x}%`, top: `${p.y}%` }} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 12 }}>
               <button type="button" aria-label={s.text} className="peer block -translate-1/2 cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-current">
-                <Star className="size-4 fill-current drop-shadow-[0_0_6px_currentColor] motion-safe:animate-pulse" />
+                <Star className={cn('size-4 fill-current', calm ? 'text-accent' : 'drop-shadow-[0_0_6px_currentColor] motion-safe:animate-pulse')} />
               </button>
               <span aria-hidden className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-max max-w-48 -translate-x-1/2 rounded-ui-lg bg-surface px-2.5 py-1.5 text-xs text-ink opacity-0 shadow-ui-pop transition peer-hover:opacity-100 peer-focus-visible:opacity-100">{s.text}</span>
             </motion.li>
@@ -285,14 +287,15 @@ export function moonPath(age: number, r: number) {
 }
 
 /** Today's moon, drawn from the real phase. */
-export function MoonPhaseCard({ date = new Date(), notes = {}, className }: { date?: Date; notes?: Partial<Record<MoonPhaseName, string>>; className?: string }) {
+export function MoonPhaseCard({ date = new Date(), notes = {}, register, className }: { date?: Date; notes?: Partial<Record<MoonPhaseName, string>>; /** Calm: a plain card. Expressive: a night-blue card. */ register?: Register; className?: string }) {
+  const calm = useRegister(register) === 'calm';
   const m = moonPhase(date);
   const r = 40;
   return (
-    <div className={cn('flex items-center gap-6 rounded-ui-2xl border p-6', className)} style={{ background: 'var(--ui-indigo-bg)', borderColor: 'var(--ui-indigo-edge)', color: 'var(--ui-indigo-ink)' }}>
+    <div className={cn('flex items-center gap-6 rounded-ui-2xl border p-6', calm && 'bg-surface shadow-ui', className)} style={calm ? { borderColor: 'var(--ui-line)', color: 'var(--ui-ink)' } : { background: 'var(--ui-indigo-bg)', borderColor: 'var(--ui-indigo-edge)', color: 'var(--ui-indigo-ink)' }}>
       <svg role="img" aria-label={`${m.name}, ${Math.round(m.illumination * 100)}% lit`} viewBox={`-6 -6 ${2 * r + 12} ${2 * r + 12}`} className="size-24 shrink-0">
-        <circle cx={r} cy={r} r={r} fill="var(--ui-indigo-edge)" />
-        <path d={moonPath(m.age, r)} fill="var(--ui-surface)" style={{ filter: 'drop-shadow(0 0 8px var(--ui-surface))' }} />
+        <circle cx={r} cy={r} r={r} fill={calm ? 'var(--ui-surface-2)' : 'var(--ui-indigo-edge)'} stroke={calm ? 'var(--ui-line-strong)' : undefined} />
+        <path d={moonPath(m.age, r)} fill={calm ? 'var(--ui-accent-soft)' : 'var(--ui-surface)'} style={calm ? undefined : { filter: 'drop-shadow(0 0 8px var(--ui-surface))' }} />
       </svg>
       <div>
         <p className="text-[10px] font-bold tracking-[0.2em] uppercase opacity-70">Tonight</p>

@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { BookOpen, FlaskConical, Layers, Menu, Search, X } from 'lucide-react';
-import { CommandPalette, type CommandItem } from '@soft-ui-lab/ui';
-import { ThemeSwitcher, useTheme } from '../theme';
+import { CommandPalette, RegisterProvider, type CommandItem } from '@soft-ui-lab/ui';
+import { RegisterSwitcher, ThemeSwitcher, useRegisterChoice, useTheme } from '../theme';
 import { Link, navigate, usePath } from './router';
 import { allCategories, allPages } from './extras';
 import { normalize, pagePath } from './routes';
@@ -62,8 +62,12 @@ const searchItems: CommandItem[] = allPages.map((p) => {
   return { id: pagePath(p), title: p.title, description: p.summary, kind: c.section === 'lab' ? 'lab' : c.label.toLowerCase(), tone: sectionTone[c.section], keywords: [c.label, p.slug] };
 });
 
+const RegisterCtl = createContext<{ value: 'calm' | 'expressive'; set: (r: 'calm' | 'expressive') => void }>({ value: 'calm', set: () => {} });
+export const useRegisterCtl = () => useContext(RegisterCtl);
+
 export function Layout({ children, sidebar = true }: { children: ReactNode; sidebar?: boolean }) {
   const [theme, setTheme] = useTheme();
+  const [register, setRegister] = useRegisterChoice();
   const [search, setSearch] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const path = usePath();
@@ -90,6 +94,7 @@ export function Layout({ children, sidebar = true }: { children: ReactNode; side
               <Search className="size-3.5" aria-hidden /><span className="flex-1 text-left">Search components</span><kbd className="rounded-ui-sm bg-surface-2 px-1.5 font-mono text-[10px]">⌘K</kbd>
             </button>
             <button type="button" aria-label="Search components" onClick={() => setSearch(true)} className="grid size-8 cursor-pointer place-items-center rounded-ui-lg text-muted transition hover:bg-hover sm:hidden"><Search className="size-4" /></button>
+            <span className="hidden md:inline-flex"><RegisterSwitcher value={register} onChange={setRegister} /></span>
             <ThemeSwitcher theme={theme} onChange={setTheme} />
             <a href="https://github.com/JeremieAlcaraz/soft-ui-lab" aria-label="Source on GitHub" className="hidden size-8 place-items-center rounded-ui-lg text-muted transition hover:bg-hover hover:text-ink sm:grid"><svg viewBox="0 0 16 16" className="size-4" fill="currentColor" aria-hidden><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg></a>
           </div>
@@ -102,7 +107,7 @@ export function Layout({ children, sidebar = true }: { children: ReactNode; side
             <Sidebar />
           </aside>
         )}
-        <main id="content" className="min-w-0 flex-1 pt-10 pb-24">{children}</main>
+        <main id="content" className="min-w-0 flex-1 pt-10 pb-24"><RegisterCtl.Provider value={{ value: register, set: setRegister }}><RegisterProvider value={register}>{children}</RegisterProvider></RegisterCtl.Provider></main>
       </div>
 
       {drawer && (

@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react';
-import { ArrowDownUp, BookOpen, Clock, Coffee, Filter, Heart, Users } from 'lucide-react';
+import { ArrowDownUp, BookOpen, Clock, Coffee, Filter, Heart, Rabbit, Users } from 'lucide-react';
 import {
   AmbiencePlayer, AvatarWithHeart, BentoGrid, BentoItem, Callout, CatChat, CircularProgress, FilterChips, HeartBurst, HeartScroll, LevelHeart,
   NotificationInbox, NotificationModal, Pill, PopDropdown, Quote, Rating, SortList, StatGrid, Timeline, Toast, useToast, type Notice,
 } from '@soft-ui-lab/ui';
 
 const startNotices: Notice[] = [
-  { id: '1', title: 'A kind word 💌', message: 'Someone thought of you today.', more: 'Whoever it was, they hope your tea is still warm.', time: 'Just now', icon: 'heart', action: 'modal' },
-  { id: '2', title: 'Tiny break ✨', message: 'Your effort is paying off.', more: 'Take a deep breath, smile, and keep going.', actionLabel: 'Smile back', time: '1 h ago', icon: 'sparkles', action: 'expand' },
-  { id: '3', title: 'Slow moment ☁️', message: 'Take a minute to breathe.', more: 'Sometimes ten seconds with your eyes closed is enough.', actionLabel: 'Breathe', time: '2 h ago', icon: 'coffee', action: 'expand' },
-  { id: '4', title: 'New favourite 🌟', message: 'A reader loved your last post.', time: '3 h ago', icon: 'star', read: true },
+  { id: '1', title: 'A kind word', message: 'Someone thought of you today.', more: 'Whoever it was, they hope your tea is still warm.', time: 'Just now', icon: 'heart', action: 'modal' },
+  { id: '2', title: 'Tiny break', message: 'Your effort is paying off.', more: 'Take a deep breath, smile, and keep going.', actionLabel: 'Smile back', time: '1 h ago', icon: 'sparkles', action: 'expand' },
+  { id: '3', title: 'Slow moment', message: 'Take a minute to breathe.', more: 'Sometimes ten seconds with your eyes closed is enough.', actionLabel: 'Breathe', time: '2 h ago', icon: 'coffee', action: 'expand' },
+  { id: '4', title: 'New favourite', message: 'A reader loved your last post.', time: '3 h ago', icon: 'star', read: true },
 ];
 
 export function NotificationsDemo() {
@@ -18,7 +18,7 @@ export function NotificationsDemo() {
   const toast = useToast();
   return (
     <div className="flex min-h-[460px] flex-col items-center gap-4 pt-4">
-      <NotificationInbox notices={notices} onNoticesChange={setNotices} onOpenNotice={setModal} onAction={(n) => toast.show(`“${n.actionLabel}” sent ✨`)} />
+      <NotificationInbox notices={notices} onNoticesChange={setNotices} onOpenNotice={setModal} onAction={(n) => toast.show(`“${n.actionLabel}” sent`)} />
       <button type="button" onClick={() => setNotices(startNotices)} className="cursor-pointer text-xs text-muted underline-offset-2 hover:underline">Reset the inbox</button>
       <NotificationModal notice={modal} onClose={() => setModal(null)} />
       <Toast message={toast.message} />
@@ -57,7 +57,7 @@ export function LevelsDemo() {
   return (
     <div className="flex flex-col items-center gap-8">
       <div className="flex flex-wrap items-end justify-center gap-10">
-        <AvatarWithHeart level={level} avatar="🐰" size="lg" />
+        <AvatarWithHeart level={level} avatar={<Rabbit className="size-12 text-muted" strokeWidth={1.5} />} size="lg" />
         <div className="flex flex-col items-center gap-3">
           <div className="flex items-end gap-2">{[3, 15, 30, 50, 70, 90].map((l) => <LevelHeart key={l} level={l} size="md" />)}</div>
           <LevelHeart level={level} variant="pill" size="sm" />

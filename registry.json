@@ -237,6 +237,10 @@
         {
           "path": "packages/ui/src/lib/cn.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -276,6 +280,10 @@
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
           "type": "registry:lib"
         }
       ]
@@ -341,6 +349,10 @@
         {
           "path": "packages/ui/src/lib/cn.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -381,6 +393,10 @@
         {
           "path": "packages/ui/src/lib/cn.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -400,6 +416,10 @@
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
           "type": "registry:lib"
         }
       ]
@@ -421,6 +441,10 @@
         {
           "path": "packages/ui/src/lib/cn.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
+          "type": "registry:lib"
         }
       ]
     },
@@ -440,6 +464,10 @@
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
           "type": "registry:lib"
         }
       ]
@@ -480,6 +508,10 @@
         },
         {
           "path": "packages/ui/src/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/ui/src/lib/register.tsx",
           "type": "registry:lib"
         }
       ]

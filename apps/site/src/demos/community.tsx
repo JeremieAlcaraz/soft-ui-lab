@@ -7,22 +7,22 @@ import {
 const startThread: ThreadComment[] = [
   {
     id: 'a', author: 'Paper Crane', time: '2 h ago', likes: 24, tone: 'red',
-    content: 'I love how calm these colours feel. It reads like candy floss, but tidy. 🍬',
+    content: 'I love how calm these colours feel. It reads like candy floss, but tidy.',
     replies: [
-      { id: 'a1', author: 'Night Owl', time: '1 h ago', likes: 5, liked: true, tone: 'blue', content: 'Same! Forums do not have to be grey and sad. 🌈', replies: [
+      { id: 'a1', author: 'Night Owl', time: '1 h ago', likes: 5, liked: true, tone: 'blue', content: 'Same! Forums do not have to be grey and sad.', replies: [
         { id: 'a1a', author: 'Paper Crane', time: '40 min ago', likes: 2, tone: 'red', content: 'Exactly. Soft is a feature.', replies: [] },
       ] },
     ],
   },
   {
     id: 'b', author: 'Moss Garden', time: '3 h ago', likes: 12, tone: 'violet',
-    content: 'How do you get that frosted glass effect on the cards? ✨',
+    content: 'How do you get that frosted glass effect on the cards?',
     replies: [
-      { id: 'b1', author: 'Tiny Lamp', time: '45 min ago', likes: 8, tone: 'green', content: 'A backdrop blur over a translucent surface token. That is the whole trick. 🪄', replies: [] },
+      { id: 'b1', author: 'Tiny Lamp', time: '45 min ago', likes: 8, tone: 'green', content: 'A backdrop blur over a translucent surface token. That is the whole trick.', replies: [] },
     ],
   },
 ];
-const drafts = ['Thank you, this made my day!', 'Love this, tell us more?', 'So true. Saving this one. ✨'];
+const drafts = ['Thank you, this made my day!', 'Love this, tell us more?', 'So true. Saving this one.'];
 
 export const graphNodes: GraphNodeInput[] = [
   { id: 'p', label: 'Soft UI Lab', kind: 'project' },
