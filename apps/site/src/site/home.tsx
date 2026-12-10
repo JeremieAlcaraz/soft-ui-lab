@@ -36,7 +36,7 @@ export function Home() {
         <h1 className="mt-3 font-display text-4xl leading-[1.08] font-[var(--ui-display-weight)] tracking-[var(--ui-display-tracking)] text-strong sm:text-6xl">Small, gentle components that share one design language.</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">Every piece reads the same <code className="font-mono text-[15px] text-ink">--ui-*</code> variables, so a theme is one file. Copy any component into your app with the shadcn CLI.</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link to="/components/buttons/" className="inline-flex items-center gap-2 rounded-ui-xl bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent shadow-ui transition hover:shadow-ui-hover">Browse components <ArrowRight className="size-4" /></Link>
+          <Link to="/components/" className="inline-flex items-center gap-2 rounded-ui-xl bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent shadow-ui transition hover:shadow-ui-hover">See all components <ArrowRight className="size-4" /></Link>
           <Link to="/foundations/tokens/" className="inline-flex items-center gap-2 rounded-ui-xl border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-strong transition hover:bg-hover">Foundations</Link>
         </div>
         <p className="mt-6 text-xs text-muted">{count} component pages · 3 themes · no hard-coded colours · reduced motion respected</p>
@@ -55,10 +55,12 @@ export function Home() {
         <Tile title="Gratitude sky" to={byslug('gratitude-sky')} className="sm:col-span-2 lg:col-span-6"><GratitudeDemo /></Tile>
       </section>
 
+      <p className="mt-6 text-center"><Link to="/components/" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline">See every component, live, on one page <ArrowRight className="size-4" /></Link></p>
+
       <section aria-label="Sections" className="mt-16 grid gap-4 md:grid-cols-3">
         {[
           { to: '/foundations/tokens/', icon: Layers, title: 'Foundations', text: 'Surfaces, ink, one accent, semantic trios, radii, shadows and type, in three themes.' },
-          { to: '/components/buttons/', icon: BookOpen, title: `Components · ${comps}`, text: 'Actions, feedback, overlays, reading and organisation. Calm by default, in the charter.' },
+          { to: '/components/', icon: BookOpen, title: `Components · ${comps}`, text: 'Actions, feedback, overlays, reading and organisation. Calm by default, in the charter.' },
           { to: '/lab/cat-chat/', icon: FlaskConical, title: `Lab · ${lab}`, text: 'Companions and small rituals: playful pieces that stretch the charter on purpose.' },
         ].map((c) => (
           <Link key={c.to} to={c.to} className="group rounded-ui-2xl bg-surface p-6 shadow-ui ring-1 ring-line transition hover:shadow-ui-hover">

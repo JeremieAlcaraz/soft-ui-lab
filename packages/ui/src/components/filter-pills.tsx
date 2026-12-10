@@ -39,7 +39,7 @@ export function PopDropdown({ label, icon, tone = 'orange', active, hover = true
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={cn('flex cursor-pointer items-center gap-2 text-sm transition-all duration-200', calm ? 'rounded-ui-lg border px-4 py-2 font-medium' : 'rounded-ui-xl border-2 px-5 py-2.5 font-semibold tracking-wide hover:-translate-x-0.5 hover:-translate-y-0.5')}
+        className={cn('flex cursor-pointer items-center gap-2 text-sm transition-all duration-200', 'hover:-translate-x-0.5 hover:-translate-y-0.5', calm ? 'rounded-ui-lg border px-4 py-2 font-medium' : 'rounded-ui-xl border-2 px-5 py-2.5 font-semibold tracking-wide')}
         style={calm
           ? { background: on ? 'var(--ui-accent-soft)' : 'var(--ui-surface)', borderColor: on ? 'color-mix(in oklab, var(--ui-accent) 40%, var(--ui-surface))' : 'var(--ui-line-strong)', color: on ? 'var(--ui-accent-ink)' : 'var(--ui-ink)', boxShadow: 'var(--ui-shadow)' }
           : { background: on ? `var(--ui-${tone}-bg)` : 'var(--ui-surface)', borderColor: `var(--ui-${tone}-edge)`, color: `var(--ui-${tone}-ink)`, boxShadow: pop(tone, open ? 5 : 3) }}
@@ -90,7 +90,7 @@ export function FilterChips({ groups, value, onChange, tone = 'orange', register
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(g.id, o)}
-                  className={cn('cursor-pointer rounded-ui px-3 py-1.5 text-xs transition-all duration-200', calm ? 'border font-medium' : 'border-2 font-bold', !calm && (on ? 'translate-x-px translate-y-px' : 'hover:-translate-x-0.5 hover:-translate-y-0.5'))}
+                  className={cn('cursor-pointer rounded-ui px-3 py-1.5 text-xs transition-all duration-200', calm ? 'border font-medium' : 'border-2 font-bold', on ? 'translate-x-px translate-y-px' : 'hover:-translate-x-0.5 hover:-translate-y-0.5')}
                   style={calm
                     ? (on ? { background: 'var(--ui-accent-soft)', color: 'var(--ui-accent-ink)', borderColor: 'color-mix(in oklab, var(--ui-accent) 40%, var(--ui-surface))' } : { background: 'var(--ui-surface)', color: 'var(--ui-body)', borderColor: 'var(--ui-line-strong)' })
                     : on

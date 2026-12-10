@@ -84,7 +84,7 @@ function CommentNode({ comment: c, depth, onReply, onLike, suggest, tilt }: Node
   return (
     <motion.li layout={!reduce} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={cn('relative list-none', depth > 0 ? 'mt-3 pl-6 sm:pl-9' : 'mt-5')}>
       {depth > 0 && <span aria-hidden className="absolute top-0 left-2 h-8 w-4 rounded-bl-ui-xl border-b-2 border-l-2 sm:left-3.5" style={{ borderColor: 'var(--ui-line-strong)' }} />}
-      <article aria-label={`${c.author}, ${c.time}`} className={cn('group relative rounded-ui-2xl border p-4 transition', calm ? 'border-line bg-surface shadow-ui' : 'hover:-translate-y-0.5')} style={calm ? undefined : { rotate: `${rotate}deg`, background: `color-mix(in oklab, var(--ui-${tone}-bg) 70%, var(--ui-surface))`, borderColor: `var(--ui-${tone}-edge)`, boxShadow: `4px 4px 0 0 var(--ui-${tone}-edge)` }}>
+      <article aria-label={`${c.author}, ${c.time}`} className={cn('group relative rounded-ui-2xl border p-4 transition', 'hover:-translate-y-0.5', calm && 'border-line bg-surface shadow-ui')} style={calm ? undefined : { rotate: `${rotate}deg`, background: `color-mix(in oklab, var(--ui-${tone}-bg) 70%, var(--ui-surface))`, borderColor: `var(--ui-${tone}-edge)`, boxShadow: `4px 4px 0 0 var(--ui-${tone}-edge)` }}>
         <div className="flex items-start gap-3">
           <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border-2 text-xs font-bold" style={calm ? { background: 'var(--ui-accent-soft)', borderColor: 'var(--ui-surface)', color: 'var(--ui-accent-ink)' } : { background: `var(--ui-${tone}-bg)`, borderColor: 'var(--ui-surface)', color: `var(--ui-${tone}-ink)` }}>{initials(c.author)}</span>
           <div className="min-w-0 flex-1">

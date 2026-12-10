@@ -46,6 +46,18 @@ export function build(root) {
     body: '<main><h1>Soft UI Lab</h1><p>Small, gentle React components that share one design language.</p></main>',
   }));
 
+  {
+    const out = join(dist, 'components/index.html');
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, renderPage(html, {
+      title: 'All components · Soft UI Lab',
+      description: 'Every Soft UI Lab component with its live demo, grouped by use.',
+      url: `${data.site}/components/`,
+      body: '<main><h1>All components</h1><p>Every component with its live demo, grouped by use.</p></main>',
+    }));
+    urls.push(`${data.site}/components/`);
+  }
+
   for (const page of data.pages) {
     const path = pagePath(page, data.categories);
     const cat = data.categories.find((c) => c.id === page.category);

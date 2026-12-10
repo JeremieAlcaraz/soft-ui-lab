@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { BookOpen, FlaskConical, Layers, Menu, Search, X } from 'lucide-react';
+import { BookOpen, FlaskConical, Layers, LayoutGrid, Menu, Search, X } from 'lucide-react';
 import { CommandPalette, RegisterProvider, type CommandItem } from '@soft-ui-lab/ui';
 import { RegisterSwitcher, ThemeSwitcher, useRegisterChoice, useTheme } from '../theme';
 import { Link, navigate, usePath } from './router';
@@ -24,6 +24,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const path = normalize(usePath());
   return (
     <nav aria-label="Components" className="space-y-6 text-sm">
+      <Link to="/components/" onClick={onNavigate} aria-current={path === '/components/' ? 'page' : undefined} className={`flex items-center gap-2 rounded-ui-lg px-2.5 py-1.5 font-medium transition ${path === '/components/' ? 'bg-accent-soft text-accent-ink' : 'text-strong hover:bg-hover'}`}><LayoutGrid className="size-4" aria-hidden /> All components</Link>
       {(['foundations', 'components', 'lab'] as const).map((section) => {
         const cats = allCategories.filter((c) => c.section === section);
         if (!cats.length) return null;
@@ -86,7 +87,7 @@ export function Layout({ children, sidebar = true }: { children: ReactNode; side
           <Logo />
           <nav aria-label="Main" className="ml-4 hidden items-center gap-1 text-sm md:flex">
             <Link to="/foundations/tokens/" className="rounded-ui-lg px-2.5 py-1.5 text-body transition hover:bg-hover hover:text-ink">Foundations</Link>
-            <Link to="/components/buttons/" className="rounded-ui-lg px-2.5 py-1.5 text-body transition hover:bg-hover hover:text-ink">Components</Link>
+            <Link to="/components/" className="rounded-ui-lg px-2.5 py-1.5 text-body transition hover:bg-hover hover:text-ink">Components</Link>
             <Link to="/lab/cat-chat/" className="rounded-ui-lg px-2.5 py-1.5 text-body transition hover:bg-hover hover:text-ink">Lab</Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">

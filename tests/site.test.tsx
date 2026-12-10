@@ -67,3 +67,19 @@ describe('catalog', () => {
     }
   }, 60_000);
 });
+
+describe('pages show every component', () => {
+  it('renders all family members on a family page and the gallery lists them all', async () => {
+    const { DocPage } = await import('../apps/site/src/site/doc-page');
+    const { Gallery } = await import('../apps/site/src/site/gallery');
+    const { catalog } = await import('../apps/site/src/site/catalog');
+    const reactions = pages.find((p) => p.slug === 'reactions')!;
+    const doc = render(<DocPage page={reactions} />);
+    for (const t of catalog.reactions) expect(doc.getAllByRole('region', { name: t.name }).length).toBe(1);
+    doc.unmount();
+    const g = render(<Gallery />);
+    const total = Object.entries(catalog).filter(([slug]) => slug !== 'tokens').reduce((n, [, tabs]) => n + tabs.length, 0);
+    expect(g.container.querySelectorAll('figure').length).toBeGreaterThanOrEqual(total);
+    g.unmount();
+  }, 60_000);
+});

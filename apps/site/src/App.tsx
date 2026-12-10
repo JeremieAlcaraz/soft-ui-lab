@@ -3,8 +3,9 @@ import { Link, usePath } from './site/router';
 import { Layout } from './site/layout';
 import { Home } from './site/home';
 import { DocPage } from './site/doc-page';
+import { Gallery } from './site/gallery';
 import { allPages } from './site/extras';
-import { matchPath, pagePath } from './site/routes';
+import { matchPath, normalize, pagePath } from './site/routes';
 
 function NotFound() {
   return (
@@ -20,11 +21,12 @@ export function App() {
   const path = usePath();
   const page = matchPath(path, allPages);
   const home = path === '/' || path === '/index.html';
+  const gallery = normalize(path) === '/components/';
   useEffect(() => {
-    document.title = page ? `${page.title} · Soft UI Lab` : home ? 'Soft UI Lab · gentle React components' : 'Not found · Soft UI Lab';
+    document.title = page ? `${page.title} · Soft UI Lab` : home ? 'Soft UI Lab · gentle React components' : gallery ? 'All components · Soft UI Lab' : 'Not found · Soft UI Lab';
     const d = document.querySelector('meta[name="description"]');
     if (d && page) d.setAttribute('content', page.summary);
-  }, [page, home]);
+  }, [page, home, gallery]);
   // Old single-page anchors (#notifications…) land on their new page.
   useEffect(() => {
     if (!home || !location.hash) return;
@@ -34,5 +36,5 @@ export function App() {
     if (hit) { history.replaceState({}, '', pagePath(hit)); window.dispatchEvent(new PopStateEvent('popstate')); }
   }, [home]);
   if (home) return <Layout sidebar={false}><Home /></Layout>;
-  return <Layout>{page ? <DocPage page={page} /> : <NotFound />}</Layout>;
+  return <Layout>{page ? <DocPage page={page} /> : gallery ? <Gallery /> : <NotFound />}</Layout>;
 }

@@ -202,7 +202,7 @@ export function GratitudeSky({ stars, onAdd, placeholder = 'A small joy from tod
           return (
             <motion.li key={s.id} className="group absolute" style={{ left: `${p.x}%`, top: `${p.y}%` }} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 12 }}>
               <button type="button" aria-label={s.text} className="peer block -translate-1/2 cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-current">
-                <Star className={cn('size-4 fill-current', calm ? 'text-accent' : 'drop-shadow-[0_0_6px_currentColor] motion-safe:animate-pulse')} />
+                <Star className={cn('size-4 fill-current', 'motion-safe:animate-pulse', calm ? 'text-accent' : 'drop-shadow-[0_0_6px_currentColor]')} />
               </button>
               <span aria-hidden className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-max max-w-48 -translate-x-1/2 rounded-ui-lg bg-surface px-2.5 py-1.5 text-xs text-ink opacity-0 shadow-ui-pop transition peer-hover:opacity-100 peer-focus-visible:opacity-100">{s.text}</span>
             </motion.li>

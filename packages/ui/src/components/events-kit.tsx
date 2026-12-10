@@ -115,9 +115,9 @@ export function EventCard({ event: e, past, onOpen, locale, replayLabel = 'Watch
   const t = e.tone ?? 'violet';
   const ink = calm ? 'var(--ui-accent-ink)' : `var(--ui-${t}-ink)`;
   return (
-    <motion.article whileHover={reduce ? undefined : calm ? { y: -2 } : { y: -5, scale: 1.015 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }} className={cn('group relative flex h-full flex-col overflow-hidden rounded-ui-2xl border border-line bg-surface transition-shadow', past ? 'shadow-ui' : 'shadow-ui hover:shadow-ui-pop', className)}>
+    <motion.article whileHover={reduce ? undefined : { y: -5, scale: 1.015 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }} className={cn('group relative flex h-full flex-col overflow-hidden rounded-ui-2xl border border-line bg-surface transition-shadow', past ? 'shadow-ui' : 'shadow-ui hover:shadow-ui-pop', className)}>
       <div className={cn('relative overflow-hidden', past ? 'aspect-[16/9] opacity-80 grayscale-[30%]' : 'aspect-[4/3]')}>
-        <div className={cn('size-full transition-transform duration-700', !calm && 'group-hover:scale-110')}><Cover e={e} calm={calm} /></div>
+        <div className={'size-full transition-transform duration-700 group-hover:scale-110'}><Cover e={e} calm={calm} /></div>
         {e.category && !past && <span className="absolute top-3 left-3 rounded-ui-pill border bg-surface px-3 py-1 text-[11px] font-bold" style={{ color: ink, borderColor: calm ? 'var(--ui-line-strong)' : `var(--ui-${t}-edge)` }}>{e.category}</span>}
         <span className="absolute right-3 bottom-3 flex flex-col items-center rounded-ui-xl bg-surface px-3 py-1.5 shadow-ui">
           <span className="text-[10px] font-bold uppercase" style={{ color: ink }}>{d.toLocaleDateString(locale, { month: 'short' })}</span>
