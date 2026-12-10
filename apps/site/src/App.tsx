@@ -14,24 +14,11 @@ import {
 import { ThemeSwitcher, useTheme } from './theme';
 import { Tokens } from './demos/tokens';
 import { commands, messages, notes } from './demos/data';
+import { Section } from './section';
 
-function Section({ id, title, children, intro, origin, install }: { id: string; title: string; intro: ReactNode; origin?: ReactNode; install?: string; children: ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-24">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div className="max-w-xl">
-          <h2 className="font-display text-2xl font-[var(--ui-display-weight)] tracking-[var(--ui-display-tracking)] text-strong">{title}</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-body">{intro}</p>
-          {origin && <p className="mt-1 text-xs text-muted">{origin}</p>}
-        </div>
-        {install && (
-          <code className="rounded-ui bg-surface px-2.5 py-1 font-mono text-[11px] text-muted shadow-ui">npx shadcn add …/r/{install}.json</code>
-        )}
-      </div>
-      <div className="rounded-ui-2xl bg-surface-2/60 p-6 ring-1 ring-line sm:p-10">{children}</div>
-    </section>
-  );
-}
+// Optional gallery sections, included only when the file exists.
+const optional = Object.values(import.meta.glob<{ default: () => ReactNode }>('./demos/agents.tsx', { eager: true })).map((m) => m.default);
+
 
 function ReactionDemo() {
   const [counts, setCounts] = useState<ReactionCount[]>([{ emoji: '❤️', count: 4 }, { emoji: '✨', count: 2, mine: true }]);
@@ -161,6 +148,8 @@ export function App() {
           <Section id="floating-toc" title="Floating table of contents" install="floating-toc" intro="Look at the right edge of this page: the dock lists these sections, shows your reading progress, and expands on hover into a pinnable menu.">
             <p className="text-center text-sm text-muted">The live instance is the one floating on the right of this page.</p>
           </Section>
+
+          {optional.map((Agents, i) => <Agents key={i} />)}
         </div>
       </main>
 

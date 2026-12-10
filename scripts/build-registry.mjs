@@ -1,10 +1,13 @@
 // Builds shadcn registry items (apps/site/public/r/<name>.json) from registry.json, with file contents inlined.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const registry = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8'));
+// Optional extra items (agent recreations) live next to their sources.
+const extra = join(root, 'packages/ui/src/agents/registry.json');
+if (existsSync(extra)) registry.items.push(...JSON.parse(readFileSync(extra, 'utf8')).items);
 const out = join(root, 'apps/site/public/r');
 mkdirSync(out, { recursive: true });
 
