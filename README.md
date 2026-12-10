@@ -21,6 +21,15 @@ Small, gentle React components that share one design language.
     <td colspan="2"><img src="docs/media/soft-document-atoms.webp" alt="Document atoms in the soft theme" width="100%"></td>
     <td><img src="docs/media/dark-level-heart.webp" alt="LevelHeart and AvatarWithHeart in the dark theme" width="100%"></td>
   </tr>
+  <tr>
+    <td><img src="docs/media/wellbeing-bloom.gif" alt="BreathingCircle and PomodoroPetals blooming" width="100%"></td>
+    <td><img src="docs/media/light-comment-thread.webp" alt="CommentThread with nested pastel replies" width="100%"></td>
+    <td><img src="docs/media/dark-local-graph.webp" alt="LocalGraph in the dark theme" width="100%"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/media/soft-events.webp" alt="EventCard and CalendarView in the soft theme" width="100%"></td>
+    <td><img src="docs/media/dark-content-kit.webp" alt="Content kit: before and after, stepper, badges, accordion, mini player" width="100%"></td>
+  </tr>
 </table>
 
 Every component reads the same `--ui-*` CSS variables and nothing else, so a whole interface changes look by switching one attribute:
