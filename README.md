@@ -2,7 +2,7 @@
 
 Small, gentle React components that share one design language.
 
-**Docs and live demos: [ui.jeremiealcaraz.com](https://ui.jeremiealcaraz.com)**: one page per component, with a preview, the code, the install command and the props.
+**Docs and live demos: [ui.jeremiealcaraz.com](https://ui.jeremiealcaraz.com)**: one page per component, with a preview, the code, the install command and the props, plus an All components gallery with instant search, filters and favourites. Every component has a **Copy for AI** button that copies a ready-to-paste prompt for a coding agent (source URL, install command, usage, props).
 
 ![The docs site in the light, dark and soft themes](docs/media/themes.webp)
 

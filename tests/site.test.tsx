@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeAll } from 'vitest';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import registry from '../registry.json';
 import { categories, matchPath, neighbours, normalize, pagePath, pages } from '../apps/site/src/site/routes';
 // @ts-expect-error plain ES module without types
@@ -80,6 +80,28 @@ describe('pages show every component', () => {
     const g = render(<Gallery />);
     const total = Object.entries(catalog).filter(([slug]) => slug !== 'tokens').reduce((n, [, tabs]) => n + tabs.length, 0);
     expect(g.container.querySelectorAll('figure').length).toBeGreaterThanOrEqual(total);
+    // Instant search narrows the grid; favourites persist.
+    fireEvent.change(g.getByPlaceholderText(/Search by name/), { target: { value: 'heartburst' } });
+    expect(g.container.querySelectorAll('figure').length).toBe(1);
+    fireEvent.click(g.getByRole('button', { name: 'Add HeartBurst to favourites' }));
+    expect(g.getByRole('button', { name: 'Remove HeartBurst from favourites' }).getAttribute('aria-pressed')).toBe('true');
     g.unmount();
   }, 60_000);
+});
+
+describe('copy for AI', () => {
+  it('builds a prompt with the registry URL, install command, usage and props', async () => {
+    const { aiPrompt } = await import('../apps/site/src/site/ai');
+    const { catalog } = await import('../apps/site/src/site/catalog');
+    const page = pages.find((p) => p.slug === 'reactions')!;
+    const tab = catalog.reactions.find((t) => t.name === 'HeartBurst')!;
+    const text = aiPrompt(page, tab, 'https://ui.example.com/');
+    expect(text).toContain('https://ui.example.com/r/heart-burst.json');
+    expect(text).toContain('npx shadcn add https://ui.example.com/r/heart-burst.json');
+    expect(text).toContain('https://ui.example.com/r/soft-ui-tokens.json');
+    expect(text).toContain('<HeartBurst');
+    expect(text).toContain('- count: number');
+    expect(text).toContain('https://ui.example.com/components/reactions/');
+    expect(text).not.toContain('${');
+  });
 });

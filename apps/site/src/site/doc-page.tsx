@@ -5,6 +5,7 @@ import { Link } from './router';
 import { useRegisterCtl } from './layout';
 import { allCatalog, allCategories, allPages } from './extras';
 import type { Tab } from './catalog';
+import { CopyForAI } from './ai-button';
 import { neighbours, pagePath, type PageMeta, type Register } from './routes';
 
 function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
@@ -47,10 +48,13 @@ function TabSection({ tab, page, multi }: { tab: Tab; page: PageMeta; multi: boo
           {multi && <h2 className="mr-1 font-display text-2xl text-strong">{tab.name}</h2>}
           {tab.dual ? <RegisterToggle /> : (multi && <RegisterBadge register={tab.register ?? page.register} />)}
         </div>
+        <div className="flex items-center gap-2">
+        <CopyForAI page={page} tab={tab} />
         <div role="radiogroup" aria-label={`${tab.name} view`} className="inline-flex gap-0.5 rounded-ui-lg bg-hover p-0.5">
           {([['preview', 'Preview', Eye], ['code', 'Code', Code2]] as const).map(([v, l, I]) => (
             <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)} className={cn('flex h-7 cursor-pointer items-center gap-1.5 rounded-ui px-2.5 text-xs font-medium transition', view === v ? 'bg-surface text-ink shadow-ui' : 'text-muted hover:text-ink')}><I className="size-3.5" aria-hidden /> {l}</button>
           ))}
+        </div>
         </div>
       </div>
       {view === 'preview' ? (
